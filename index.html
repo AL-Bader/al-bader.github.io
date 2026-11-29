@@ -322,18 +322,68 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 @media (max-width:520px){.screens{grid-template-columns:repeat(2,minmax(0,1fr))}.screens-panel{padding:20px}}
 
 /* Path */
-.timeline{max-width:880px;border-top:1px solid var(--line-2)}
-.tl{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px 32px;padding-block:24px;border-bottom:1px solid var(--line)}
-.tl .yr{padding-block-start:4px;font-family:var(--mono);font-size:.8125rem;color:var(--fg-3);direction:ltr;unicode-bidi:isolate;text-align:start}
-:root[dir="rtl"] .tl .yr{text-align:right}
-.tl h3{font-size:1.125rem;line-height:1.35}
-.tl .org{margin-block:4px 8px;font-size:.9375rem;color:var(--fg-2)}
-.tl .d{max-width:62ch;font-size:.9375rem;color:var(--fg-2)}
+.ptl{--when:136px;--col:28px;--cg:24px;--rg:28px;--ny:33px;max-width:980px}
+.ptl-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--rg)}
+.ptl-item{position:relative;display:grid;grid-template-columns:var(--when) var(--col) minmax(0,1fr);grid-template-areas:"when node body";column-gap:var(--cg);align-items:start}
+.ptl-item::before,.ptl-item::after{content:"";position:absolute;inset-inline-start:calc(var(--when) + var(--cg) + var(--col) / 2 - .5px);width:1px;background:var(--line-2)}
+.ptl-item::before{top:var(--ny);height:calc(100% - var(--ny) + var(--rg))}
+.ptl-item::after{top:0;height:var(--ny)}
+.ptl-item:first-child::after,.ptl-item:last-child::before{display:none}
+.ptl-when{grid-area:when;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:6px;padding-block-start:18px;text-align:end}
+.ptl-y0{flex-basis:100%;font-size:1.5rem;line-height:1.2;font-weight:500;letter-spacing:-.01em;color:var(--fg)}
+.ptl-dash,.ptl-y1{font-family:var(--mono);font-size:.8125rem;line-height:1.6;color:var(--fg-3)}
+:root[lang="ar"] .ptl-y1.word{font-family:var(--sans)}
+.ptl-node{grid-area:node;justify-self:center;position:relative;z-index:1;width:15px;height:15px;margin-block-start:calc(var(--ny) - 7.5px);border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
+.ptl-now .ptl-node{background:var(--accent);border-color:var(--accent)}
+.ptl-now .ptl-node::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--accent);animation:breathe 3.6s ease-in-out infinite}
+.ptl-body{grid-area:body;min-width:0}
+.ptl-card{padding:20px 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ptl-now .ptl-card{border-color:var(--line-2)}
+.ptl-card h3{font-size:1.125rem;line-height:1.35}
+.ptl-org{margin-block-start:4px;font-size:.9375rem;color:var(--fg-2)}
+.ptl-d{margin-block-start:12px;max-width:64ch;font-size:.9375rem;color:var(--fg-2)}
+.ptl-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ptl-steps li{position:relative;display:grid;align-content:start;gap:2px;padding:10px 12px;border-radius:8px;background:var(--raised)}
+.ptl-steps li:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:-9px;width:6px;height:6px;border-top:1.5px solid var(--fg-3);border-inline-end:1.5px solid var(--fg-3);transform:translateY(-50%) rotate(45deg)}
+:root[dir="rtl"] .ptl-steps li:not(:last-child)::after{transform:translateY(-50%) rotate(-45deg)}
+.ptl-steps .num{font-family:var(--mono);font-size:.75rem;color:var(--fg-3)}
+.ptl-steps b{font-size:.875rem;font-weight:500;line-height:1.35}
+.ptl-carry{margin-block-start:16px;padding-block-start:14px;border-top:1px solid var(--line);font-size:.9375rem}
+.ptl-carry span{display:block;margin-block-end:2px;font-size:.8125rem;color:var(--fg-3)}
+.ptl-card .proofs{margin-block-start:14px}
+.ptl-mile{--ny:12px}
+.ptl-mile .ptl-when{padding-block-start:0}
+.ptl-mile .ptl-y0{font-family:var(--mono);font-size:.875rem;font-weight:400;line-height:1.7;color:var(--fg-2)}
+.ptl-mile .ptl-node{width:9px;height:9px;margin-block-start:calc(var(--ny) - 4.5px);border:0;background:var(--fg-3)}
+.ptl-kick{font-size:.8125rem;line-height:1.5;color:var(--fg-3)}
+.ptl-certs{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.ptl-certs li{font-size:.9375rem;line-height:1.45}
+.ptl-certs span{color:var(--fg-3);white-space:nowrap}
+.ptl-anim .ptl-item::before,.ptl-anim .ptl-item::after{transform:scaleY(0);transform-origin:center top}
+.ptl-anim .ptl-item::after{transition:transform .25s linear var(--rd,0ms)}
+.ptl-anim .ptl-item::before{transition:transform 1s var(--ease) calc(var(--rd,0ms) + 300ms)}
+.ptl-anim .ptl-node{opacity:0;transform:scale(.3);transition:opacity .3s ease calc(var(--rd,0ms) + 180ms),transform .5s var(--ease) calc(var(--rd,0ms) + 180ms)}
+.ptl-anim .ptl-when,.ptl-anim .ptl-body{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .75s var(--ease)}
+.ptl-anim .ptl-when{transition-delay:calc(var(--rd,0ms) + 140ms)}
+.ptl-anim .ptl-body{transition-delay:calc(var(--rd,0ms) + 240ms)}
+.ptl-anim .in::before,.ptl-anim .in::after,.ptl-anim .in .ptl-node,.ptl-anim .in .ptl-when,.ptl-anim .in .ptl-body{opacity:1;transform:none}
 .sk{display:grid;gap:8px;align-content:start}
 .sk p{font-size:.8125rem;color:var(--fg-3)}
 .sk ul{display:flex;flex-wrap:wrap;gap:8px}
 .sk li{padding:4px 10px;border-radius:6px;border:1px solid var(--line-2);font-size:.8125rem;color:var(--fg-2)}
-@media (max-width:560px){.tl{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .ptl{--col:16px;--cg:14px;--rg:24px;--ny:10px}
+  .ptl-item{grid-template-columns:var(--col) minmax(0,1fr);grid-template-areas:"node when" "node body";row-gap:8px}
+  .ptl-item::before,.ptl-item::after{inset-inline-start:calc(var(--col) / 2 - .5px)}
+  .ptl-node{grid-row:1 / span 2}
+  .ptl-when{justify-content:flex-start;padding-block-start:0;text-align:start}
+  .ptl-y0,.ptl-mile .ptl-y0{flex-basis:auto;font-family:var(--mono);font-size:.8125rem;font-weight:400;line-height:1.5;letter-spacing:0;color:var(--fg-3)}
+  .ptl-mile{--ny:10px}
+  .ptl-card{padding:16px 18px}
+  .ptl-steps{grid-template-columns:1fr;gap:10px}
+  .ptl-steps li:not(:last-child)::after{top:auto;bottom:-8px;inset-inline-end:auto;inset-inline-start:16px;transform:rotate(135deg)}
+  :root[dir="rtl"] .ptl-steps li:not(:last-child)::after{transform:rotate(-135deg)}
+}
 
 /* About */
 .about-intro{max-width:44ch;margin-block-end:64px;font-size:clamp(1.25rem,2.1vw,1.625rem);line-height:1.45;letter-spacing:-.01em;text-wrap:pretty}
@@ -1339,16 +1389,31 @@ const C = {
 
   pathHead: L("Path", "المسار المهني"),
   pathSub: L("From quality consulting and enterprise sales to business design", "من استشارات الجودة ومبيعات الشركات إلى تصميم الأعمال"),
+  pathAria: L("Career timeline, newest first", "الخط الزمني المهني، من الأحدث إلى الأقدم"),
+  pathNow: L("now", "الآن"),
+  pathCarry: L("What I carried forward", "ما حملته معي"),
+  pathLearn: L("Learning", "تعلّم"),
   path: [
-    { yr: "2022 – now", yrAr: "2022 – الآن", t: L("Business Designer", "مصمّم أعمال"), org: L("Arcan Business Design (Saudi Arcan), Riyadh", "أركان لتصميم الأعمال (أركان السعودية)، الرياض"),
-      d: L("Lead brand, business and experience strategy engagements, most of them delivered with BeStudio, and built the agency’s business design offering, tools and website.", "أقود مشاريع استراتيجية العلامة والأعمال والتجربة، نُفّذ معظمها مع BeStudio، وبنيت خدمات تصميم الأعمال في الوكالة وأدواتها وموقعها.") },
-    { yr: "2022 – 2023", t: L("Trainer & Facilitator", "مدرّب وميسّر"), org: L("Almashtal Community House & Creative Incubator, Riyadh", "المشتل، دار المجتمع والحاضنة الإبداعية، الرياض"),
-      d: L("Rebuilt and taught RY Jumpstart, a 12-week incubation program for young creative professionals: curriculum, content, slides and facilitation.", "أعدت بناء برنامج RY Jumpstart ودرّسته، وهو برنامج احتضان مدته 12 أسبوعًا للمبدعين الشباب: المنهج والمحتوى والعروض والتيسير.") },
-    { yr: "2015 – 2020", t: L("Business Analyst · Sales Enablement Manager · Key Account Manager", "محلل أعمال · مدير تمكين المبيعات · مدير حسابات رئيسية"), org: L("STC Solutions", "حلول STC"),
-      d: L("Grew from managing high-value accounts through consultative selling, to leading sales enablement metrics and training, to business analysis and quarterly and annual reporting.", "تدرّجت من إدارة حسابات عالية القيمة بالبيع الاستشاري، إلى قيادة مؤشرات تمكين المبيعات وتدريب الفرق، ثم إلى تحليل الأعمال وإعداد التقارير الربعية والسنوية.") },
-    { yr: "2010 – 2013", t: L("Quality Consultant Assistant", "مساعد استشاري جودة"), org: L("QCC (Quality Creative Center), Riyadh", "QCC (Quality Creative Center)، الرياض"),
-      d: L("Consulting and training in business and process development, and advice on quality standards across client organizations.", "الاستشارات والتدريب في تطوير الأعمال والعمليات، وتقديم المشورة حول معايير الجودة لعدد من المنظمات.") },
-    { yr: "2009", t: L("BBA, Risk Management", "بكالوريوس إدارة الأعمال، تخصص إدارة المخاطر"), org: L("Al Yamamah University, Riyadh", "جامعة اليمامة، الرياض"), d: null }
+    { y0: 2022, y1: null, t: L("Business Designer", "مصمّم أعمال"), org: L("Arcan Business Design (Saudi Arcan), Riyadh", "أركان لتصميم الأعمال (أركان السعودية)، الرياض"),
+      d: L("Lead brand, business and experience strategy engagements, most of them delivered with BeStudio, and built the agency’s business design offering, tools and website.", "أقود مشاريع استراتيجية العلامة والأعمال والتجربة، نُفّذ معظمها مع BeStudio، وبنيت خدمات تصميم الأعمال في الوكالة وأدواتها وموقعها."),
+      see: [{ to: "work", t: L("Selected work", "أعمال مختارة") }, { to: "method", t: L("How I work", "طريقة عملي") }, { to: "products", t: L("Products", "المنتجات") }] },
+    { y0: 2022, y1: 2023, t: L("Trainer & Facilitator", "مدرّب وميسّر"), org: L("Almashtal Community House & Creative Incubator, Riyadh", "المشتل، دار المجتمع والحاضنة الإبداعية، الرياض"),
+      d: L("Rebuilt and taught RY Jumpstart, a 12-week incubation program for young creative professionals: curriculum, content, slides and facilitation.", "أعدت بناء برنامج RY Jumpstart ودرّسته، وهو برنامج احتضان مدته 12 أسبوعًا للمبدعين الشباب: المنهج والمحتوى والعروض والتيسير."),
+      carry: L("Turning a brief into a program people can follow, then teaching it.", "تحويل الموجز إلى برنامج يسهل اتباعه، ثم تدريسه."),
+      see: [{ to: "work-ry", t: L("RY Jumpstart", "RY Jumpstart") }] },
+    { y0: 2015, y1: 2020, t: L("Key Account Manager to Business Analyst", "من مدير حسابات رئيسية إلى محلل أعمال"), org: L("STC Solutions", "حلول STC"),
+      d: L("Grew from managing high-value accounts through consultative selling, to leading sales enablement metrics and training, to business analysis and quarterly and annual reporting.", "تدرّجت من إدارة حسابات عالية القيمة بالبيع الاستشاري، إلى قيادة مؤشرات تمكين المبيعات وتدريب الفرق، ثم إلى تحليل الأعمال وإعداد التقارير الربعية والسنوية."),
+      steps: [
+        { y0: 2015, y1: 2018, t: L("Key Account Manager", "مدير حسابات رئيسية") },
+        { y0: 2018, y1: 2019, t: L("Sales Enablement Manager", "مدير تمكين المبيعات") },
+        { y0: 2019, y1: 2020, t: L("Business Analyst", "محلل أعمال") }
+      ],
+      carry: L("How clients buy, how teams sell, and how numbers drive decisions.", "كيف يشتري العملاء، وكيف تبيع الفرق، وكيف توجّه الأرقام القرارات.") },
+    { y0: 2010, y1: 2013, t: L("Quality Consultant Assistant", "مساعد استشاري جودة"), org: L("QCC (Quality Creative Center), Riyadh", "QCC (Quality Creative Center)، الرياض"),
+      d: L("Consulting and training in business and process development, and advice on quality standards across client organizations.", "الاستشارات والتدريب في تطوير الأعمال والعمليات، وتقديم المشورة حول معايير الجودة لعدد من المنظمات."),
+      carry: L("Process thinking, and the discipline of quality standards.", "التفكير بالعمليات، وانضباط معايير الجودة.") },
+    { y0: 2009, y1: 2009, t: L("BBA, Risk Management", "بكالوريوس إدارة الأعمال، تخصص إدارة المخاطر"), org: L("Al Yamamah University, Riyadh", "جامعة اليمامة، الرياض"), d: null,
+      carry: L("A habit of asking early what could go wrong.", "عادة أن أسأل مبكرًا عمّا قد يسوء.") }
   ],
   contactHead: L("Let’s talk", "لنتحدث"),
   contactLead: L("Open to roles in business design, strategy and brand", "منفتح على الفرص في تصميم الأعمال والاستراتيجية والعلامات التجارية"),
@@ -1835,12 +1900,49 @@ function about() {
 }
 
 function path() {
+  const see = C.about.seeLbl;
+  const link = l => `<a class="text-link" href="#${l.to}" data-jump="${l.to}">${t(l.t)}${ICON.arrow}</a>`;
+  const when = (y0, y1) => `<div class="ptl-when"><span class="ptl-y0 num">${y0}</span>${y1 === y0 ? "" : `<span class="ptl-dash" aria-hidden="true">–</span><span class="ptl-y1 num${y1 ? "" : " word"}">${y1 ? y1 : t(C.pathNow)}</span>`}</div>`;
+  const roles = C.path.map(p => ({ end: p.y1 || 9999, html: `<li class="ptl-item${p.y1 ? "" : " ptl-now"}">
+      ${when(p.y0, p.y1)}<span class="ptl-node" aria-hidden="true"></span>
+      <article class="ptl-body ptl-card">
+        <h3>${t(p.t)}</h3><p class="ptl-org">${t(p.org)}</p>${p.d ? `<p class="ptl-d">${t(p.d)}</p>` : ""}
+        ${p.steps ? `<ol class="ptl-steps">${p.steps.map(x => `<li><span class="num">${x.y0} – ${x.y1}</span><b>${t(x.t)}</b></li>`).join("")}</ol>` : ""}
+        ${p.carry ? `<p class="ptl-carry"><span>${t(C.pathCarry)}</span>${t(p.carry)}</p>` : ""}
+        ${p.see ? `<p class="proofs"><span class="lbl">${t(see)}</span>${p.see.map(link).join("")}</p>` : ""}
+      </article></li>` }));
+  const short = x => T(x).split(/[:,،]/)[0].trim();
+  const years = [...new Set(C.about.certs.map(c => +c.yr))];
+  const miles = years.map(y => ({ end: y, html: `<li class="ptl-item ptl-mile">
+      ${when(y, y)}<span class="ptl-node" aria-hidden="true"></span>
+      <div class="ptl-body"><p class="ptl-kick">${t(C.pathLearn)}</p><ul class="ptl-certs">${C.about.certs.filter(c => +c.yr === y).map(c => `<li>${t(c.t)} <span>· ${esc(short(c.by))}</span></li>`).join("")}</ul></div></li>` }));
+  const items = roles.concat(miles).sort((x, y) => y.end - x.end);
   return `<section class="section" id="path" data-sec><div class="wrap">
     ${secHead(C.pathHead, C.pathSub)}
-    <div class="timeline">${C.path.map(p => `<div class="tl">
-      <div class="yr num">${esc(S.lang === "ar" && p.yrAr ? p.yrAr : p.yr)}</div>
-      <div><h3>${t(p.t)}</h3><p class="org">${t(p.org)}</p>${p.d ? `<p class="d">${t(p.d)}</p>` : ""}</div></div>`).join("")}</div>
+    <div class="ptl"><ol class="ptl-list" aria-label="${esc(T(C.pathAria))}">${items.map(x => x.html).join("")}</ol></div>
   </div></section>`;
+}
+
+/* Path timeline: reveal each entry as it scrolls in (skipped when motion is reduced) */
+let pathIO = null;
+function initPath() {
+  if (pathIO) { pathIO.disconnect(); pathIO = null; }
+  const tl = document.querySelector(".ptl"); if (!tl) return;
+  let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const items = [...tl.querySelectorAll(".ptl-item")];
+  const show = (els) => els.forEach((el, k) => { el.style.setProperty("--rd", k * 120 + "ms"); el.classList.add("in"); });
+  let heard = false;
+  tl.classList.add("ptl-anim");
+  pathIO = new IntersectionObserver(entries => {
+    heard = true;
+    const due = entries.filter(e => e.isIntersecting || e.boundingClientRect.top < 0).map(e => e.target)
+      .sort((x, y) => items.indexOf(x) - items.indexOf(y));
+    due.forEach(el => pathIO && pathIO.unobserve(el));
+    show(due);
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+  items.forEach(el => pathIO.observe(el));
+  setTimeout(() => { if (!heard) show(items.filter(el => !el.classList.contains("in"))); }, 1500);
 }
 
 function contact() {
@@ -1901,6 +2003,7 @@ function render() {
   root.lang = S.lang; root.dir = S.lang === "ar" ? "rtl" : "ltr"; root.dataset.view = S.view;
   S.menu = false;
   document.getElementById("app").innerHTML = header() + `<main id="main" class="view">${viewHTML()}</main>` + contact();
+  initPath();
   updateChrome();
 }
 
