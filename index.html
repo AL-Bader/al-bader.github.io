@@ -148,8 +148,8 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-block-end:24px;border-bottom:1px solid var(--line-2);margin-block-end:48px}
 .sec-head h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.02em}
 :root[lang="ar"] .sec-head h2{letter-spacing:0;line-height:1.4}
-.sec-head p{color:var(--fg-2);max-width:52ch}
-@media (max-width:768px){.sec-head{grid-template-columns:1fr;margin-block-end:32px}}
+.sec-head p{justify-self:end;max-width:52ch;color:var(--fg-2);text-align:end}
+@media (max-width:768px){.sec-head{grid-template-columns:1fr;margin-block-end:32px}.sec-head p{justify-self:start;text-align:start}}
 
 /* Case studies */
 .case{padding-block:64px;border-top:1px solid var(--line)}
@@ -739,6 +739,7 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 .mx.is-open{display:block}
 .mx-nav{position:sticky;top:var(--head);z-index:5;display:flex;align-items:center;gap:4px;margin-block-end:40px;padding-block:10px;background:var(--bg);border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none}
 #method:has(.mx.is-open) .sec-head{margin-block-end:0}
+.mx-nav.mx-gliding{overflow-x:clip;overflow-y:visible}
 .mx-nav::-webkit-scrollbar{display:none}
 .mx-all{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-inline-end:8px;border-radius:10px;color:var(--fg-2);text-decoration:none;box-shadow:inset -1px 0 0 var(--line)}
 :root[dir="rtl"] .mx-all{box-shadow:inset 1px 0 0 var(--line)}
@@ -903,8 +904,7 @@ const C = {
   },
 
   workHead: L("Selected work", "أعمال مختارة"),
-  workSub: L("Nine engagements in depth, then the rest of the range. Most client work was delivered with BeStudio, the branding and design agency; each project names its studio. Confidential figures are left out.",
-             "تسعة مشاريع بالتفصيل، ثم بقية الأعمال. نُفّذت معظم مشاريع العملاء مع BeStudio، وكالة العلامات والتصميم، ويُذكر مع كل مشروع الاستوديو المنفّذ، وقد حُجبت الأرقام السرية."),
+  workSub: L("Nine engagements in depth, most delivered with BeStudio", "تسعة مشاريع بالتفصيل، نُفّذ معظمها مع BeStudio"),
   lbl: {
     role: L("My role", "دوري"), sector: L("Sector", "القطاع"), with: L("Delivered with", "نُفّذ مع"), scope: L("Scope", "النطاق"),
     challenge: L("The challenge", "التحدي"), did: L("What I did", "ما قمت به"), made: L("What it produced", "المخرجات"), idea: L("The idea", "الفكرة"),
@@ -1294,7 +1294,7 @@ const C = {
   ],
 
   rangeHead: L("Range", "نطاق العمل"),
-  rangeSub: L("What each engagement involved, from research to a working product", "ما شمله كل مشروع، من البحث حتى المنتج العامل"),
+  rangeSub: L("What each engagement involved, from research to product", "ما شمله كل مشروع، من البحث حتى المنتج"),
   cols: [
     { k: "res", t: L("Research & interviews", "البحث والمقابلات") },
     { k: "ws", t: L("Workshops", "ورش العمل") },
@@ -1325,8 +1325,7 @@ const C = {
   yes: L("Yes", "نعم"), no: L("No", "لا"),
 
   methodHead: L("How I work", "طريقة عملي"),
-  methodSub: L("How I look at a problem, how an engagement runs, the frameworks I build brands and experiences with, and how I find and fix what holds a business back.",
-               "كيف أنظر إلى المشكلة، وكيف يسير المشروع، والأطر التي أبني بها العلامات والتجارب، وكيف أجد ما يعيق المنشأة وأعالجه."),
+  methodSub: L("The lens, process and frameworks behind my work", "العدسة والمسار والأطر التي يقوم عليها عملي"),
   mnavAria: L("Parts of the method", "أجزاء المنهجية"),
   mxHint: L("Five parts, one way of working. Open any part to see it in full.", "خمسة أجزاء لطريقة عمل واحدة. افتح أي جزء لتراه كاملًا."),
   mxOpen: L("Open", "افتح"),
@@ -1551,7 +1550,7 @@ const C = {
   toolsHead: L("The tools behind the work", "الأدوات وراء العمل"),
   toolsSub: L("Systems I built to make strategy repeatable: frameworks, AI skills, client apps and a learning program", "أنظمة بنيتها لتجعل الاستراتيجية قابلة للتكرار: أطر، ومهارات للذكاء الاصطناعي، وتطبيقات للعملاء، وبرنامج تعليمي"),
   prodsHead: L("Products", "المنتجات"),
-  prodsSub: L("Two products I designed and took from idea to working software, and the tools behind my client work", "منتجان صمّمتهما ونقلتهما من الفكرة إلى برمجيات تعمل، والأدوات التي تقف خلف عملي مع العملاء"),
+  prodsSub: L("Two products I designed, and the tools behind my work", "منتجان صمّمتهما، والأدوات التي تقف خلف عملي"),
   status: { live: L("Live", "منشور"), use: L("In use", "قيد الاستخدام"), pilot: L("Pilot-ready", "جاهز للتجربة"), dev: L("In development", "قيد التطوير") },
   feature: {
     name: "UBMP",
@@ -1708,7 +1707,7 @@ const C = {
   },
 
   pathHead: L("Path", "المسار المهني"),
-  pathSub: L("From quality consulting and enterprise sales to business design", "من استشارات الجودة ومبيعات الشركات إلى تصميم الأعمال"),
+  pathSub: L("From quality and sales to business design", "من الجودة والمبيعات إلى تصميم الأعمال"),
   pathAria: L("Career timeline, newest first", "الخط الزمني المهني، من الأحدث إلى الأقدم"),
   pathNow: L("now", "الآن"),
   pathCarry: L("What I carried forward", "ما حملته معي"),
@@ -2305,17 +2304,28 @@ function methodSwap(prev, next) {
     const now = document.getElementById("method");
     if (window.scrollY !== y0) window.scrollTo({ top: y0, behavior: "instant" });
     lxSettle();
-    if (!reduce) now.querySelectorAll("[data-part-card]").forEach((el, i) => {
-      const f = first[el.dataset.partCard]; if (!f || !el.animate) return;
-      const l = el.getBoundingClientRect();
-      el.animate([{ transform: `translate(${f.left - l.left}px, ${f.top - l.top}px)`, opacity: .5 }, { transform: "none", opacity: 1 }],
-        { duration: 560, delay: i * 35, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
-    });
+    const nav = now.querySelector(".mx-nav"), cur = now.querySelector(".mx-item[aria-current]"), ol = nav && nav.querySelector("ol");
+    let off = 0;
+    if (nav && cur && nav.scrollWidth > nav.clientWidth + 1) { cur.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" }); off = nav.scrollLeft; }
+    if (!reduce) {
+      /* While the tabs land, the bar must not scroll (or it scrolls itself to follow them and they overshoot);
+         the strip's sideways offset is applied as a transform, then handed back to the scroller when they settle. */
+      if (nav) { nav.scrollLeft = 0; nav.classList.add("mx-gliding"); if (off) ol.style.transform = `translateX(${-off}px)`; }
+      const anims = [];
+      now.querySelectorAll("[data-part-card]").forEach((el, i) => {
+        const f = first[el.dataset.partCard]; if (!f || !el.animate) return;
+        const l = el.getBoundingClientRect();
+        anims.push(el.animate([{ transform: `translate(${f.left - l.left}px, ${f.top - l.top}px)`, opacity: .5 }, { transform: "none", opacity: 1 }],
+          { duration: 560, delay: i * 35, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+      });
+      if (nav) Promise.all(anims.map(a => a.finished)).catch(() => {}).then(() => { nav.classList.remove("mx-gliding"); ol.style.transform = ""; nav.scrollLeft = off; });
+    }
   }
   requestAnimationFrame(() => { de.style.overflowAnchor = ""; });
-  const cur = document.querySelector(".mx-item[aria-current]");
-  const strip = cur && cur.closest(".mx-nav");
-  if (strip && strip.scrollWidth > strip.clientWidth + 1 && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+  if (prev && next) {
+    const cur = document.querySelector(".mx-item[aria-current]"), strip = cur && cur.closest(".mx-nav");
+    if (strip && strip.scrollWidth > strip.clientWidth + 1) cur.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "instant" : "smooth" });
+  }
   const hd = next ? document.querySelector(".mx-body .mpart-head h3") : document.querySelector(".mx-model .mx-card");
   if (hd) { if (next) hd.setAttribute("tabindex", "-1"); hd.focus({ preventScroll: true }); }
 }
