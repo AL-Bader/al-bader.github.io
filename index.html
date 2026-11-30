@@ -659,6 +659,59 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 @media (max-width:1100px){.uxrun{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:960px){.uxs{grid-template-columns:1fr;gap:16px}.uxs .in .uxs-card::after,.uxs .out .uxs-card::before,.uxs .out .uxs-card::after{display:none}.uxs-star{padding:24px}}
 @media (max-width:600px){.uxrun{grid-template-columns:1fr;gap:16px}}
+/* Method 05: the bottleneck loop */
+.loop-lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 56px;align-items:center}
+.loop{margin:0;width:100%;max-width:440px;justify-self:center}
+.loop svg{display:block;width:100%;height:auto;direction:ltr}
+.loop .ring{fill:none;stroke:var(--line-2);stroke-width:1}
+.loop .arc{fill:none;stroke:var(--fg-2);stroke-width:1.25;stroke-dasharray:742;animation:loopDraw 1.6s var(--ease) .1s both}
+@keyframes loopDraw{from{stroke-dashoffset:742}to{stroke-dashoffset:0}}
+.loop .chev{fill:none;stroke:var(--fg-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;animation:fadeOnly .6s ease 1.2s both}
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
+.loop .runner{fill:var(--accent)}
+.loop .node{transform-box:fill-box;transform-origin:center;animation:pop .45s var(--ease) both;animation-delay:calc(var(--i) * 120ms + .3s)}
+.loop .node circle{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.25}
+.loop .node text{font-family:var(--mono);font-size:12px;fill:var(--fg);text-anchor:middle}
+.loop .node.first circle{stroke:var(--accent);stroke-width:1.75}
+.loop .node.first text{fill:var(--accent)}
+.loop .lab{font-family:var(--sans);font-size:13px;fill:var(--fg-2);animation:viewIn .6s var(--ease) both;animation-delay:calc(var(--i) * 120ms + .6s)}
+.loop .pulse{fill:none;stroke:var(--accent);stroke-width:1.25;transform-box:fill-box;transform-origin:center;animation:breathe 3.6s ease-in-out infinite}
+.loop .core{font-family:var(--sans);font-size:14px;font-weight:500;fill:var(--fg);text-anchor:middle;animation:viewIn .6s var(--ease) .9s both}
+.loop-intro{max-width:60ch;font-size:1.0625rem}
+.loop-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.loop-steps li{display:grid;gap:4px;align-content:start;padding-block-start:14px;border-top:1px solid var(--line-2);animation:itemIn .6s var(--ease) both;animation-delay:calc(var(--i) * 80ms + .2s)}
+.loop-steps b{font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--fg-3)}
+.loop-steps li:first-child b{color:var(--accent)}
+.loop-steps h4{font-size:1rem;font-weight:500}
+.loop-steps p{font-size:.875rem;line-height:1.5;color:var(--fg-2)}
+.race-wrap{margin-block-start:56px}
+.race-head{margin-block-end:16px;font-size:1.125rem;font-weight:500}
+.race{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.race li{position:relative;display:grid;gap:6px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);animation:itemIn .6s var(--ease) both;animation-delay:calc(var(--i) * 90ms)}
+.race li:not(:last-child)::after{content:"";position:absolute;z-index:1;top:50%;inset-inline-end:-10px;width:6px;height:6px;border-top:1.5px solid var(--fg-3);border-inline-end:1.5px solid var(--fg-3);transform:translateY(-50%) rotate(45deg)}
+:root[dir="rtl"] .race li:not(:last-child)::after{transform:translateY(-50%) rotate(-45deg)}
+.race-k{font-family:var(--mono);font-size:1.75rem;line-height:1;font-weight:500;color:var(--fg)}
+.race h4{font-size:1rem;font-weight:500}
+.race p{font-size:.875rem;line-height:1.5;color:var(--fg-2)}
+.race-rule{max-width:70ch;margin-block-start:16px;font-size:.9375rem}
+.loop-ex{display:grid;gap:20px;margin-block-start:48px;padding:28px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface)}
+.loop-ex header{display:grid;gap:6px;max-width:72ch}
+.loop-ex header .lbl{margin:0}
+.loop-ex header h4{font-size:1.25rem;font-weight:500}
+.loop-ex header p{font-size:.9375rem;color:var(--fg-2)}
+.loop-ex-rows{list-style:none;margin:0;padding:0;display:grid}
+.loop-ex-rows li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;padding-block:14px;border-top:1px solid var(--line)}
+.loop-ex-rows .num{padding-block-start:2px;font-family:var(--mono);font-size:.8125rem;color:var(--fg-3)}
+.ex-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-weight:500}
+.ex-p{max-width:72ch;margin-block-start:4px;font-size:.9375rem;color:var(--fg-2)}
+.loop-measure{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.loop-measure .lbl{margin:0;margin-inline-end:4px}
+.more-item,.corner{scroll-margin-top:calc(var(--head) + 16px)}
+.more-st{margin-block-start:8px}
+.more-rel{margin-block-start:4px}
+@media (max-width:980px){.loop-lead{grid-template-columns:1fr}.loop{max-width:400px}}
+@media (max-width:760px){.race{grid-template-columns:repeat(2,minmax(0,1fr))}.race li::after{display:none}}
+@media (max-width:560px){.loop-steps,.race{grid-template-columns:1fr}.loop-ex{padding:20px}.loop-ex-rows li{grid-template-columns:52px minmax(0,1fr)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1073,9 +1126,15 @@ const C = {
   ],
 
   moreHead: L("More engagements", "مشاريع أخرى"),
-  moreSub: L("Brand, campaign and delivery work across finance, education and government", "أعمال في العلامات والحملات والتنفيذ، في المال والتعليم والقطاع الحكومي"),
+  moreSub: L("Brand, campaign, delivery and AI service work across finance, education, government and architecture", "أعمال في العلامات والحملات والتنفيذ وخدمات الذكاء الاصطناعي، في المال والتعليم والقطاع الحكومي والعمارة"),
   withShort: L("with", "مع"),
+  relLbl: L("Related", "ذو صلة"),
   more: [
+    { id: "permit-concierge", yr: "2026", client: L("Permit Concierge, Saudi Arcan", "مساعد الرخص الإنشائية، أركان السعودية"), disc: L("AI service design & prototype", "تصميم خدمة بالذكاء الاصطناعي ونموذج أولي"), sector: L("Architecture & building permits", "العمارة والرخص الإنشائية"), with: null, st: "dev",
+      t: L("Designed an AI concierge for the Saudi Arcan website, with WhatsApp to follow. It works out which building permit or violation fix a client needs, lists the documents and fee, and hands accepted cases to the team as projects the client tracks in the portal. Built the bilingual prototype, the solution brief, the permit and violation catalog templates, and a workshop to turn the architects’ knowledge into the rules it follows.",
+           "صمّمت مساعدًا ذكيًا لموقع أركان السعودية، يليه واتساب. يحدّد الرخصة الإنشائية أو معالجة المخالفة التي يحتاجها العميل، ويعرض المستندات والرسوم، ويسلّم الحالات المقبولة للفريق كمشاريع يتابعها العميل في البوابة. وبنيت النموذج الأولي ثنائي اللغة، وملخص الحل، وقوالب دليلَي الرخص والمخالفات، وورشة لتحويل معرفة المهندسين إلى القواعد التي يتبعها."),
+      q: L("Guided diagnosis, not an open chatbot: every answer cites its source, and risky cases go straight to a person.", "تشخيص موجَّه لا محادثة مفتوحة: كل إجابة تذكر مصدرها، والحالات الخطرة تذهب مباشرة إلى موظف."),
+      rel: [{ to: "skill-technology", t: L("Technology skill", "مهارة التقنية") }, { to: "bottleneck", t: L("The bottleneck loop", "حلقة عنق الزجاجة") }] },
     { yr: "2026", client: L("Mulkia Investment", "مُلكيّة للاستثمار"), disc: L("Brand discovery, audit & positioning", "استكشاف العلامة وتدقيقها وتموضعها"), sector: L("Investment house", "شركة استثمار"), with: "BeStudio",
       t: L("Audited six areas of existing material and interviewed the leadership, then defined positioning, values, archetype and voice for a multi-product investment house that many saw only as a real-estate firm.",
            "دقّقت ستة مجالات من المواد الحالية وأجريت مقابلات مع القيادة، ثم حدّدت التموضع والقيم والنمط الأصلي والنبرة لشركة استثمار متعددة المنتجات يراها كثيرون شركة عقارية فقط."),
@@ -1126,8 +1185,8 @@ const C = {
   yes: L("Yes", "نعم"), no: L("No", "لا"),
 
   methodHead: L("How I work", "طريقة عملي"),
-  methodSub: L("How I look at a problem, how an engagement runs, and the framework I build brands with.",
-               "كيف أنظر إلى المشكلة، وكيف يسير المشروع، والإطار الذي أبني به العلامات."),
+  methodSub: L("How I look at a problem, how an engagement runs, the frameworks I build brands and experiences with, and how I find and fix what holds a business back.",
+               "كيف أنظر إلى المشكلة، وكيف يسير المشروع، والأطر التي أبني بها العلامات والتجارب، وكيف أجد ما يعيق المنشأة وأعالجه."),
   mnavAria: L("Parts of the method", "أجزاء المنهجية"),
   mparts: [
     { id: "lens", n: "01", t: L("The lens", "العدسة"), h: L("Business design", "تصميم الأعمال"),
@@ -1141,8 +1200,71 @@ const C = {
              "إطار بنيته في أركان وأطبّقه مع BeStudio: أربع مراحل تقود إلى فكرة واحدة للعلامة.") },
     { id: "ux", n: "04", t: L("The experience", "التجربة"), h: L("UX design", "تصميم تجربة المستخدم"),
       sub: L("How I take a strategy to the screen: one north star, set by what the business needs and what people need, carried through every flow and touchpoint.",
-             "كيف أنقل الاستراتيجية إلى الشاشة: نجم شمال واحد، يحدّده ما تحتاجه المنشأة وما يحتاجه الناس، ويُحمل عبر كل مسار ونقطة تواصل.") }
+             "كيف أنقل الاستراتيجية إلى الشاشة: نجم شمال واحد، يحدّده ما تحتاجه المنشأة وما يحتاجه الناس، ويُحمل عبر كل مسار ونقطة تواصل.") },
+    { id: "bottleneck", n: "05", t: L("The loop", "الحلقة"), h: L("The bottleneck loop", "حلقة عنق الزجاجة"),
+      sub: L("How I run every project: fix the one step that holds the business back, prove the fix works, then find the next one.",
+             "هكذا أدير كل مشروع: أعالج الخطوة الواحدة التي تعيق المنشأة، وأثبت أن الحل يعمل، ثم أبحث عن التالية.") }
   ],
+  loop: {
+    aria: L("The bottleneck loop: six steps, and the last leads back to the first", "حلقة عنق الزجاجة: ست خطوات، والأخيرة تعود إلى الأولى"),
+    core: [L("One bottleneck", "عنق زجاجة"), L("at a time", "واحد في كل مرة")],
+    intro: L("A business moves only as fast as its slowest step. So I don’t start with a list of improvements. I find that step, fix only that, and measure the result before moving on.",
+             "لا تتحرك المنشأة أسرع من أبطأ خطوة فيها. لذلك لا أبدأ بقائمة تحسينات، بل أجد تلك الخطوة، وأعالجها وحدها، وأقيس النتيجة قبل أن أنتقل."),
+    steps: [
+      { s: L("Find", "التحديد"), t: L("Find the bottleneck", "تحديد عنق الزجاجة"),
+        p: L("I map the funnel, put a number on each stage and find the stage that converts worst. That is the one I fix; everything else waits.",
+             "أرسم مسار العميل، وأضع رقمًا لكل مرحلة، وأجد المرحلة الأضعف تحويلًا. تلك ما أعالجه، وكل ما عداها ينتظر.") },
+      { s: L("Goal", "الهدف"), t: L("Break down the goal", "تفكيك الهدف"),
+        p: L("I start from the goal and keep asking how to get there, until every branch ends in an action someone can take. Those actions become the plan.",
+             "أبدأ من الهدف وأسأل مرارًا: كيف نصل إليه؟ حتى ينتهي كل فرع بإجراء يستطيع أحدٌ تنفيذه. وتصبح تلك الإجراءات هي الخطة.") },
+      { s: L("Build", "البناء"), t: L("Build", "البناء"),
+        p: L("I build the system or prototype that removes the bottleneck, improving a process that already works before inventing a new one.",
+             "أبني النظام أو النموذج الأولي الذي يزيل عنق الزجاجة، وأحسّن عملية قائمة تعمل قبل أن أخترع عملية جديدة.") },
+      { s: L("Deploy", "التسليم"), t: L("Deploy", "التسليم"),
+        p: L("I hand over a working system the client owns, with the accounts, the IP and the documented steps, so it runs with or without me.",
+             "أسلّم نظامًا يعمل ويملكه العميل، بحساباته وملكيته الفكرية وخطواته الموثّقة، ليعمل بي أو من دوني.") },
+      { s: L("Measure", "القياس"), t: L("Measure and improve", "القياس والتحسين"),
+        p: L("I test it again and again: score each run, track the average and improve in small, measured steps. AI output varies from run to run, so one good demo proves nothing.",
+             "أختبره مرة بعد مرة: أقيّم كل تشغيل، وأتابع المتوسط، وأحسّن بخطوات صغيرة مقيسة. فمخرجات الذكاء الاصطناعي تتغير من تشغيل لآخر، وعرض واحد ناجح لا يثبت شيئًا.") },
+      { s: L("Share", "المشاركة"), t: L("Share and repeat", "المشاركة والتكرار"),
+        p: L("In a weekly team sync, what the best performers do becomes shared skills and SOPs. Then back to step 1: fixing one bottleneck reveals the next.",
+             "في لقاء أسبوعي للفريق، تتحول طريقة الأفضل أداءً إلى مهارات وإجراءات عمل مشتركة. ثم أعود إلى الخطوة الأولى، فمعالجة عنق زجاجة تكشف التالي.") }
+    ],
+    raceHead: L("Where bottlenecks usually hide", "أين تختبئ أعناق الزجاجة عادةً"),
+    race: [
+      { k: "R", t: L("Reach", "الوصول"), p: L("How many people see the business?", "كم شخصًا يرى المنشأة؟") },
+      { k: "A", t: L("Acquire", "الاستقطاب"), p: L("How much of that attention turns into enquiries, meetings and intake forms?", "كم من هذا الانتباه يتحول إلى استفسارات واجتماعات ونماذج طلب؟") },
+      { k: "C", t: L("Convert", "التحويل"), p: L("How much of that interest turns into revenue?", "كم من هذا الاهتمام يتحول إلى إيراد؟") },
+      { k: "E", t: L("Expand", "التوسّع"), p: L("How much more value comes from existing clients, through repeat work and lifetime value?", "كم قيمة إضافية تأتي من العملاء الحاليين، عبر الأعمال المتكررة وقيمة العميل على المدى الطويل؟") }
+    ],
+    rule: L("Most businesses are limited by how much they sell, not by how well they deliver, so I look at the front end first.",
+            "تُحدّ معظم المنشآت بحجم ما تبيعه، لا بجودة ما تقدّمه، لذا أبدأ بالنظر في الواجهة الأمامية."),
+    exLbl: L("Worked example", "مثال تطبيقي"),
+    exT: L("Permit Concierge, Saudi Arcan", "مساعد الرخص الإنشائية، أركان السعودية"),
+    exP: L("An AI concierge for the Saudi Arcan website, with WhatsApp to follow. It works out which building permit or violation fix a client needs, lists the documents and fee, and hands accepted cases to the team as projects the client can track.",
+           "مساعد ذكي لموقع أركان السعودية، يليه واتساب. يحدّد الرخصة الإنشائية أو معالجة المخالفة التي يحتاجها العميل، ويعرض المستندات والرسوم، ويسلّم الحالات المقبولة للفريق كمشاريع يتابعها العميل."),
+    st: { done: L("Done", "تم"), progress: L("In progress", "قيد التنفيذ"), next: L("Next", "التالي") },
+    ex: [
+      { n: "01", k: L("Bottleneck", "عنق الزجاجة"), st: "done",
+        p: L("Acquire → Convert. Clients didn’t know which permit they needed, so they phoned the architects with the same questions. The calls pulled engineers off paid work, and enquiries that came in after hours were lost.",
+             "الاستقطاب ← التحويل. لم يكن العملاء يعرفون الرخصة التي يحتاجونها، فكانوا يتصلون بالمهندسين بالأسئلة نفسها. سحبت المكالمات المهندسين من العمل المدفوع، وضاعت الاستفسارات التي تصل بعد ساعات العمل.") },
+      { n: "02", k: L("Goal", "الهدف"), st: "done",
+        p: L("Answer and capture every permit request: a guided concierge on the website, then WhatsApp, that diagnoses the case, lists the documents, quotes, and opens accepted cases as tracked projects in the existing client portal.",
+             "الإجابة عن كل طلب رخصة والتقاطه: مساعد موجَّه على الموقع ثم واتساب، يشخّص الحالة ويعرض المستندات والسعر، ويفتح الحالات المقبولة مشاريع قابلة للمتابعة في بوابة العملاء القائمة.") },
+      { n: "03", k: L("Build", "البناء"), st: "done",
+        p: L("A clickable bilingual prototype, the solution brief, permit and violation catalog templates, and a 90-minute workshop to turn the architects’ knowledge into the rules the concierge follows, built with the team and stakeholders.",
+             "نموذج أولي تفاعلي ثنائي اللغة، وملخص الحل، وقوالب دليلَي الرخص والمخالفات، وورشة مدتها 90 دقيقة لتحويل معرفة المهندسين إلى القواعد التي يتبعها المساعد، بالتنسيق مع الفريق وأصحاب المصلحة.") },
+      { n: "04", k: L("Deploy", "التسليم"), st: "progress",
+        p: L("Website first, then WhatsApp once Meta approves the business account.", "الموقع أولًا، ثم واتساب بعد موافقة Meta على حساب الأعمال.") },
+      { n: "05–06", k: L("Measure and share", "القياس والمشاركة"), st: "next",
+        p: L("After launch: repeated test runs scored against the catalogs, and a weekly team sync.", "بعد الإطلاق: اختبارات متكررة تُقيَّم مقابل الأدلة، ولقاء أسبوعي للفريق.") }
+    ],
+    measureLbl: L("What we’ll measure", "ما سنقيسه"),
+    measure: [L("After-hours enquiries captured", "الاستفسارات التي تُلتقط خارج أوقات العمل"), L("Enquiry-to-quote conversion", "نسبة تحوّل الاستفسار إلى عرض سعر"), L("Status calls per project", "مكالمات الاستفسار عن الحالة لكل مشروع")],
+    exLink: { to: "permit-concierge", t: L("Permit Concierge in More engagements", "مساعد الرخص الإنشائية في «مشاريع أخرى»") },
+    influences: L("Influences: Eliyahu Goldratt’s Theory of Constraints (The Goal), goal factoring from CFAR, and the RACE planning model from Smart Insights, adapted here as Reach, Acquire, Convert, Expand.",
+                  "مصادر الإلهام: نظرية القيود لإلياهو غولدرات (كتاب «الهدف»)، وتفكيك الأهداف (Goal Factoring) من CFAR، ونموذج RACE للتخطيط من Smart Insights، بصيغة معدّلة هنا: الوصول، والاستقطاب، والتحويل، والتوسّع.")
+  },
   ux: {
     aria: L("UX north star model: business and brand needs and people’s needs set one north star, which shapes flows and structure, the interface and every touchpoint, to move clarity, trust, adoption and retention.",
             "نموذج نجم الشمال لتجربة المستخدم: احتياجات المنشأة والعلامة واحتياجات الناس تحدّد نجم شمال واحدًا، يشكّل المسارات والبنية والواجهة وكل نقطة تواصل، ليحرّك الوضوح والثقة والتبنّي والاستمرار."),
@@ -1345,7 +1467,7 @@ const C = {
       { ic: "code", k: L("Feasibility", "قابلية التنفيذ"), t: L("Technology", "التقنية"), h: L("Building what I recommend", "بناء ما أوصي به"),
         p: L("I don’t stop at the slide. When a strategy needs a website, a tool or an app, I build it, working with AI coding agents to get from idea to working software fast.", "لا أتوقف عند العرض التقديمي. حين تحتاج الاستراتيجية إلى موقع أو أداة أو تطبيق، أبنيها، وأعمل مع وكلاء البرمجة بالذكاء الاصطناعي لأنتقل بسرعة من الفكرة إلى برنامج يعمل."),
         skills: [L("AI-assisted product building", "بناء المنتجات بمساعدة الذكاء الاصطناعي"), L("AI assistant skills & prompt design", "مهارات المساعد الذكي وتصميم الأوامر"), L("Rapid prototyping", "النمذجة السريعة"), L("Websites & web apps", "المواقع وتطبيقات الويب"), L("Frameworks, playbooks & toolkits", "الأطر والأدلة وحقائب الأدوات")],
-        proof: [{ to: "work-bench", t: L("Bench website", "موقع بنش") }, { to: "work-arcan", t: L("Saudi Arcan website", "موقع أركان السعودية") }] }
+        proof: [{ to: "work-bench", t: L("Bench website", "موقع بنش") }, { to: "work-arcan", t: L("Saudi Arcan website", "موقع أركان السعودية") }, { to: "permit-concierge", t: L("Permit Concierge", "مساعد الرخص الإنشائية") }] }
     ],
     countHead: L("What you can count on", "ما يمكنك الاعتماد عليه"),
     countSub: L("The values behind the work, written as what I actually do", "القيم وراء العمل، مكتوبةً كما أمارسها فعلًا"),
@@ -1434,7 +1556,7 @@ const C = {
   tiles: {
     about: { ic: "user", d: L("Strategy × design × technology: what I bring and how I work", "الاستراتيجية × التصميم × التقنية: ما أقدّمه وكيف أعمل") },
     path: { ic: "route", d: L("From quality consulting and enterprise sales to business design", "من استشارات الجودة ومبيعات الشركات إلى تصميم الأعمال") },
-    method: { ic: "compass", d: L("Business design, the 7D process, brand strategy and UX design", "تصميم الأعمال، ومسار 7D، واستراتيجية العلامة، وتصميم تجربة المستخدم") },
+    method: { ic: "compass", d: L("Business design, the 7D process, brand strategy, UX design and the bottleneck loop", "تصميم الأعمال، ومسار 7D، واستراتيجية العلامة، وتصميم تجربة المستخدم، وحلقة عنق الزجاجة") },
     work: { ic: "briefcase", d: L("Case studies from brand strategy to working software", "دراسات حالة من استراتيجية العلامة إلى البرمجيات العاملة") },
     range: { ic: "layers", d: L("What each engagement involved, from research to a working product", "ما شمله كل مشروع، من البحث حتى المنتج العامل") },
     products: { ic: "app", d: L("UBMP, Metanoia and the tools behind my client work", "UBMP وميتانويا والأدوات التي تقف خلف عملي مع العملاء") },
@@ -1587,10 +1709,10 @@ function moreList() {
   return `<div class="more">
       <div class="more-head"><h3>${t(C.moreHead)}</h3>${altTitle(C.moreHead)}</div>
       <p class="more-sub">${t(C.moreSub)}</p>
-      <div class="more-list">${C.more.map(m => `<div class="more-item">
+      <div class="more-list">${C.more.map(m => `<div class="more-item"${m.id ? ` id="${m.id}"` : ""}>
         <div class="yr num">${esc(m.yr)}</div>
-        <div><h4>${t(m.client)}</h4><p class="d">${t(m.disc)}</p><p class="sec">${t(m.sector)}${m.with ? ` · ${t(C.withShort)} ${t(m.with)}` : ""}</p></div>
-        <div class="t"><p>${t(m.t)}</p>${m.q ? `<p class="q">${t(m.q)}</p>` : ""}</div>
+        <div><h4>${t(m.client)}</h4><p class="d">${t(m.disc)}</p><p class="sec">${t(m.sector)}${m.with ? ` · ${t(C.withShort)} ${t(m.with)}` : ""}</p>${m.st ? `<p class="more-st">${status(m.st)}</p>` : ""}</div>
+        <div class="t"><p>${t(m.t)}</p>${m.q ? `<p class="q">${t(m.q)}</p>` : ""}${m.rel ? `<p class="proofs more-rel"><span class="lbl">${t(C.relLbl)}</span>${m.rel.map(l => `<a class="text-link" href="#${l.to}" data-jump="${l.to}">${t(l.t)}${ICON.arrow}</a>`).join("")}</p>` : ""}</div>
       </div>`).join("")}</div>
     </div>`;
 }
@@ -1721,6 +1843,32 @@ function triVisual() {
   </svg></figure>`;
 }
 
+/* The bottleneck loop: six numbered steps on a ring, drawn clockwise (counter-clockwise in Arabic). */
+function loopVisual() {
+  const Lp = C.loop, rtl = S.lang === "ar", dir = rtl ? -1 : 1, cx = 220, cy = 200, R = 118;
+  const ang = i => (-90 + dir * i * 60) * Math.PI / 180;
+  const pt = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const f = n => n.toFixed(1);
+  let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  const ring = `M${cx} ${cy - R} A${R} ${R} 0 1 ${rtl ? 0 : 1} ${rtl ? cx + .1 : cx - .1} ${cy - R}`;
+  const chev = Lp.steps.map((x, i) => { const a = ang(i + .5), [px, py] = pt(a, R);
+    return `<path class="chev" d="M-3.5 -5 L2 0 L-3.5 5" transform="translate(${f(px)} ${f(py)}) rotate(${f(a * 180 / Math.PI + dir * 90)})"/>`; }).join("");
+  const nodes = Lp.steps.map((x, i) => { const [px, py] = pt(ang(i), R);
+    return `<g class="node${i === 0 ? " first" : ""}" style="--i:${i}"><circle cx="${f(px)}" cy="${f(py)}" r="19"/><text x="${f(px)}" y="${f(py + 4)}">${String(i + 1).padStart(2, "0")}</text></g>`; }).join("");
+  const labs = Lp.steps.map((x, i) => { const a = ang(i), [px, py] = pt(a, R + 34), c = Math.cos(a), top = Math.sin(a) < 0;
+    const mid = Math.abs(c) < .2, anchor = mid ? "middle" : c > 0 ? "start" : "end", y = mid ? (top ? py : py + 10) : py + 4.5;
+    return `<text class="lab" style="--i:${i}" x="${f(px)}" y="${f(y)}" text-anchor="${anchor}">${t(x.s)}</text>`; }).join("");
+  return `<figure class="loop" role="img" aria-label="${t(Lp.aria)}"><svg viewBox="0 0 440 400" aria-hidden="true">
+    <circle class="ring" cx="${cx}" cy="${cy}" r="${R}"/>
+    <path class="arc" d="${ring}"/>
+    ${chev}
+    ${reduce ? "" : `<circle class="runner" r="4.5"><animateMotion dur="18s" repeatCount="indefinite" path="${ring}"/></circle>`}
+    ${nodes}${labs}
+    <circle class="pulse" cx="${cx}" cy="${cy}" r="62"/>
+    <text class="core" x="${cx}" y="${cy - 3}">${t(Lp.core[0])}</text><text class="core" x="${cx}" y="${cy + 16}">${t(Lp.core[1])}</text>
+  </svg></figure>`;
+}
+
 /* An eight-point star: the north star of the UX part. */
 function uxStar() {
   const c = 60, pts = [];
@@ -1795,6 +1943,24 @@ function method() {
     <ol class="uxrun">${U.run.map((r, i) => `<li style="--i:${i}"><b>${String(i + 1).padStart(2, "0")}</b><h4>${t(r.t)}</h4><p>${t(r.p)}</p></li>`).join("")}</ol>
     <p class="bsf-applied"><span class="lbl">${t(C.bsf.applied)}</span>${U.applied.map(p => `<a class="text-link" href="#${p.to}" data-jump="${p.to}">${t(p.t)}${ICON.arrow}</a>`).join("")}</p>
     <p class="sources">${t(U.sources)}</p>`;
+  const Lp = C.loop;
+  const loop = `<div class="loop-lead">
+      ${loopVisual()}
+      <div class="lead-text"><p class="loop-intro">${t(Lp.intro)}</p>
+        <ol class="loop-steps">${Lp.steps.map((x, i) => `<li style="--i:${i}"><b>${String(i + 1).padStart(2, "0")}</b><h4>${t(x.t)}</h4><p>${t(x.p)}</p></li>`).join("")}</ol>
+      </div>
+    </div>
+    <div class="race-wrap"><h4 class="race-head">${t(Lp.raceHead)}</h4>
+      <ol class="race">${Lp.race.map((r, i) => `<li style="--i:${i}"><span class="race-k">${r.k}</span><h4>${t(r.t)}</h4><p>${t(r.p)}</p></li>`).join("")}</ol>
+      <p class="race-rule">${t(Lp.rule)}</p>
+    </div>
+    <article class="loop-ex">
+      <header><p class="lbl">${t(Lp.exLbl)}</p><h4>${t(Lp.exT)}</h4><p>${t(Lp.exP)}</p></header>
+      <ol class="loop-ex-rows">${Lp.ex.map(r => `<li><span class="num">${r.n}</span><div><p class="ex-k">${t(r.k)}<span class="status ${{ done: "live", progress: "pilot", next: "dev" }[r.st]}">${t(Lp.st[r.st])}</span></p><p class="ex-p">${t(r.p)}</p></div></li>`).join("")}</ol>
+      <div class="loop-measure"><span class="lbl">${t(Lp.measureLbl)}</span>${Lp.measure.map(m => `<span class="chip">${t(m)}</span>`).join("")}</div>
+      <a class="text-link" href="#${Lp.exLink.to}" data-jump="${Lp.exLink.to}">${t(Lp.exLink.t)}${ICON.arrow}</a>
+    </article>
+    <p class="sources">${t(Lp.influences)}</p>`;
   return `<section class="section" id="method" data-sec><div class="wrap">
     ${secHead(C.methodHead, C.methodSub)}
     <nav class="mnav" aria-label="${t(C.mnavAria)}">${M.map(p => `<a href="#${p.id}" data-jump="${p.id}"><b>${p.n}</b>${t(p.t)}<span>${t(p.h)}</span></a>`).join("")}</nav>
@@ -1802,6 +1968,7 @@ function method() {
     ${part(M[1], process)}
     ${part(M[2], brand)}
     ${part(M[3], ux)}
+    ${part(M[4], loop)}
   </div></section>`;
 }
 
@@ -1873,7 +2040,7 @@ function about() {
   const meet = `<div class="meet"><p class="lbl">${t(a.meetLbl)}</p><ul>${a.meet.map(m => `<li>
       <div><p class="meet-k">${t(m.k)}</p><h4>${t(m.t)}</h4></div>
       <div class="meet-p">${m.proof.map(p => plink(p)).join("")}</div></li>`).join("")}</ul></div>`;
-  const corners = `<div class="corners">${a.corners.map((c, i) => `<article class="corner" style="--i:${i}">
+  const corners = `<div class="corners">${a.corners.map((c, i) => `<article class="corner" id="skill-${["strategy", "design", "technology"][i]}" style="--i:${i}">
       <div class="corner-head"><span class="s-ic">${ic(c.ic)}</span><div><p class="corner-k">${t(c.k)}</p><h4>${t(c.t)}</h4></div></div>
       <p class="corner-h">${t(c.h)}</p>
       <p class="corner-p">${t(c.p)}</p>
@@ -1972,7 +2139,9 @@ function resolveId(h) {
   const cid = /^(work|case)-(.+)$/.exec(h);
   if (cid && C.cases.some(c => c.id === cid[2])) return { view: "case", item: cid[2] };
   if (h === "ubmp" || h === "metanoia" || h === "tools") return { view: "products", anchor: h };
-  if (h === "lens" || h === "process" || h === "brand-strategy" || h === "ux") return { view: "method", anchor: h };
+  if (h === "lens" || h === "process" || h === "brand-strategy" || h === "ux" || h === "bottleneck") return { view: "method", anchor: h };
+  if (h === "permit-concierge") return { view: "work", anchor: h };
+  if (/^skill-(strategy|design|technology)$/.test(h)) return { view: "about", anchor: h };
   return { view: VIEWS.includes(h) ? h : "home" };
 }
 function parseHash() {
