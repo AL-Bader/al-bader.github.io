@@ -852,6 +852,25 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 .more-loop summary svg{width:16px;height:16px;transition:transform .2s}
 .more-loop[open] summary svg{transform:rotate(180deg)}
 .more-loop .loop-ex-rows{margin-block:8px 12px}
+/* Compact footer */
+.contact.compact{padding-block:48px 0}
+.cbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding-block-end:36px}
+@media (min-width:1100px){.cbar{display:grid;grid-template-columns:minmax(0,1fr) auto}.cbar-list{flex-wrap:nowrap}}
+.cbar h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;letter-spacing:-.02em}
+:root[lang="ar"] .cbar h2{line-height:1.4;letter-spacing:0}
+.cbar .lead{margin-block-start:6px;font-size:.9375rem;color:var(--scene-fg-2)}
+.cbar-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.cchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px 6px;border:1px solid var(--scene-line);border-radius:999px;font-size:.875rem;color:var(--scene-fg)}
+a.cchip{padding-inline:16px;text-decoration:none;transition:border-color .15s var(--ease),color .15s var(--ease)}
+a.cchip:hover,a.cchip:focus-visible{border-color:var(--scene-fg-3);color:var(--scene-accent)}
+.cchip .icon{width:16px;height:16px;color:var(--scene-fg-2)}
+.cchip .v{direction:ltr;unicode-bidi:isolate;user-select:all}
+.copy-btn.sm{position:relative;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:999px}
+.copy-btn.sm .icon{width:15px;height:15px}
+.copy-btn.sm span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.copy-btn.sm.is-done span{inset-block-end:calc(100% + 6px);inset-inline-end:0;width:auto;height:auto;overflow:visible;clip:auto;padding:2px 8px;border-radius:6px;background:var(--scene-fg);color:var(--scene);font-size:.75rem}
+.contact.compact .foot{padding-block:18px}
+@media (max-width:640px){.cbar{gap:20px}.cbar-list{gap:8px}.contact.compact .foot{flex-direction:column;gap:4px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1766,6 +1785,8 @@ const C = {
   },
   sectionsAria: L("Sections", "الأقسام"),
   foot: L("© 2026 Albader Alrayess", "© 2026 البدر الريّس"),
+  footWhere: L("Riyadh, Saudi Arabia · Arabic & English", "الرياض، المملكة العربية السعودية · العربية والإنجليزية"),
+  cvChip: L("Download CV", "تحميل السيرة الذاتية"),
   foot2: L("Client work is shown by project name. Financials and internal data are left out.", "تُعرض أعمال العملاء بأسماء المشاريع، مع حجب البيانات المالية والداخلية.")
 };
 
@@ -1950,7 +1971,6 @@ function caseView(id) {
   return `<section class="section case-page" id="work" data-sec><div class="wrap">
     <nav class="crumbs" aria-label="${t(C.nav2.allWork)}"><a href="#${hashFor("work")}" data-jump="work">${ICON.back}<span>${t(C.nav2.allWork)}</span></a><span class="pos">${pos}</span></nav>
     ${caseSheet(c, 0)}
-    ${i >= 0 ? `<nav class="pager" aria-label="${t(C.nav2.casesAria)}">${card(cs[(i - 1 + cs.length) % cs.length], "prev")}${card(cs[(i + 1) % cs.length], "next")}</nav>` : ""}
   </div></section>`;
 }
 
@@ -2471,6 +2491,7 @@ function initPath() {
 }
 
 function contact() {
+  if (S.view !== "contact") return contactBar();
   return `<section class="contact scene" id="contact" data-sec><div class="wrap">
     <div class="contact-grid">
       <div><h2><span>${t(C.contactHead)}</span>${altTitle(C.contactHead)}</h2><p class="lead">${t(C.contactLead)}</p></div>
@@ -2481,6 +2502,24 @@ function contact() {
       </div>`).join("")}</div>
     </div>
     <footer class="foot"><span>${t(C.foot)}</span><span>${t(C.foot2)}</span></footer>
+  </div></section>`;
+}
+
+/* The footer on every page but Contact: one band with the ask, four contact pills and a single small line. */
+function contactBar() {
+  const [mail, phone, li, cv] = C.contact;
+  const copy = (c, i) => `<button class="copy-btn sm" type="button" data-copy="${esc(c.v)}" data-target="fv-${i}" aria-label="${t(C.copyT)} ${t(c.k)}">${ICON.copy}<span>${t(C.copyT)}</span></button>`;
+  return `<section class="contact scene compact" id="contact" data-sec><div class="wrap">
+    <div class="cbar">
+      <div class="cbar-head"><h2><span>${t(C.contactHead)}</span>${altTitle(C.contactHead)}</h2><p class="lead">${t(C.contactLead)}</p></div>
+      <ul class="cbar-list">
+        <li class="cchip">${ICON.mail}<span class="v" id="fv-0">${t(mail.v)}</span>${copy(mail, 0)}</li>
+        <li class="cchip">${ICON.phone}<span class="v" id="fv-1">${t(phone.v)}</span>${copy(phone, 1)}</li>
+        <li><a class="cchip" href="${esc(li.href)}" target="_blank" rel="noopener">${t(li.k)}${ICON.ext}</a></li>
+        <li><a class="cchip" href="${esc(cv.href)}" target="_blank" rel="noopener">${ICON.download}${t(C.cvChip)}</a></li>
+      </ul>
+    </div>
+    <footer class="foot"><span>${t(C.foot)} · ${t(C.footWhere)}</span><span>${t(C.foot2)}</span></footer>
   </div></section>`;
 }
 
@@ -2513,13 +2552,13 @@ function parseHash() {
 
 function viewHTML() {
   switch (S.view) {
-    case "about": return about() + pager("about");
-    case "path": return path() + pager("path");
+    case "about": return about();
+    case "path": return path();
     case "method": return method();
-    case "work": return work() + pager("work");
+    case "work": return work();
     case "case": return caseView(S.item);
-    case "range": return range() + pager("range");
-    case "products": return products() + pager("products");
+    case "range": return range();
+    case "products": return products();
     case "contact": return "";
     default: return hero() + explore();
   }
@@ -2648,7 +2687,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-copy]");
   if (b) {
     const val = b.dataset.copy, label = b.querySelector("span"), orig = T(C.copyT);
-    const done = txt => { label.textContent = txt; setTimeout(() => { label.textContent = orig; }, 1600); };
+    const done = txt => { label.textContent = txt; b.classList.add("is-done"); setTimeout(() => { label.textContent = orig; b.classList.remove("is-done"); }, 1600); };
     const selectIt = () => {
       const el = document.getElementById(b.dataset.target);
       if (el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
