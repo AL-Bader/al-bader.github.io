@@ -712,6 +712,74 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 @media (max-width:980px){.loop-lead{grid-template-columns:1fr}.loop{max-width:400px}}
 @media (max-width:760px){.race{grid-template-columns:repeat(2,minmax(0,1fr))}.race li::after{display:none}}
 @media (max-width:560px){.loop-steps,.race{grid-template-columns:1fr}.loop-ex{padding:20px}.loop-ex-rows li{grid-template-columns:52px minmax(0,1fr)}}
+/* Method: the five-part model, then one part at a time with the model as side navigation */
+.glyph{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glyph .f{fill:currentColor;stroke:none}
+.glyph .a{fill:var(--accent);stroke:none}
+.glyph .soft{stroke:var(--line-2)}
+:root[dir="rtl"] .glyph.mirror{transform:scaleX(-1)}
+.mx-hint{margin-block-end:16px;font-size:.875rem;color:var(--fg-3)}
+.mx-model{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.mx-model::before{content:"";position:absolute;z-index:0;top:57px;inset-inline-start:57px;inset-inline-end:calc((100% - 64px) / 5 - 57px);height:1px;background:var(--line-2)}
+.mx-model li{position:relative;z-index:1;display:grid;animation:itemIn .55s var(--ease) both;animation-delay:calc(var(--i) * 70ms + 60ms)}
+.mx-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:6px 10px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);text-decoration:none;transition:border-color .2s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.mx-card > *{grid-column:1 / -1}
+.mx-card .mx-n,.mx-card .mx-t{grid-column:auto;align-self:baseline}
+.mx-card:hover,.mx-card:focus-visible{border-color:var(--fg-3);transform:translateY(-3px);box-shadow:0 10px 24px -18px rgba(0,0,0,.35)}
+.mx-glyph{display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-2);background:var(--bg);color:var(--fg-2);transition:color .2s,border-color .2s}
+.mx-card .mx-glyph{width:74px;height:74px;margin-block-end:10px}
+.mx-card .mx-glyph .glyph{width:46px;height:46px}
+.mx-card:hover .mx-glyph,.mx-card:focus-visible .mx-glyph{color:var(--fg);border-color:var(--fg-3)}
+.mx-n{font-family:var(--mono);font-size:.75rem;color:var(--accent)}
+.mx-t{font-size:.8125rem;color:var(--fg-3)}
+.mx-card .mx-h{font-size:1.125rem;font-weight:500;line-height:1.3}
+.mx-q{font-size:.875rem;line-height:1.5;color:var(--fg-2)}
+.mx-go{display:inline-flex;align-items:center;gap:6px;margin-block-start:10px;font-size:.875rem;font-weight:500}
+.mx-go svg{width:16px;height:16px}
+.mx.is-open{display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px 56px;align-items:start}
+.mx-nav{position:sticky;top:calc(var(--head) + 24px);display:grid;gap:12px}
+.mx-all{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:.875rem;color:var(--fg-2);text-decoration:none}
+.mx-all svg{width:18px;height:18px}
+.mx-all:hover{color:var(--fg)}
+.mx-nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;border-inline-start:1px solid var(--line-2)}
+.mx-item{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;margin-inline-start:-1px;padding:10px 12px;border-inline-start:2px solid transparent;border-start-end-radius:10px;border-end-end-radius:10px;color:var(--fg-2);text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
+.mx-item .mx-glyph{grid-row:1 / span 2;width:40px;height:40px}
+.mx-item .mx-glyph .glyph{width:24px;height:24px}
+.mx-item .mx-n{align-self:end}
+.mx-item .mx-h{align-self:start;font-size:.9375rem;line-height:1.3}
+.mx-item:hover{background:var(--raised);color:var(--fg)}
+.mx-item[aria-current="page"]{background:var(--surface);color:var(--fg);border-inline-start-color:var(--accent)}
+.mx-item[aria-current="page"] .mx-glyph{color:var(--fg);border-color:var(--fg-3)}
+.mx-body{min-width:0;container-type:inline-size}
+.mx-body .mpart{margin:0;padding:0;border:0;animation:viewIn .5s var(--ease) both}
+.mx-body .mpart-head{grid-template-columns:1fr;margin-block-end:32px}
+.mx-pager{margin-block-start:56px}
+.mx-pic .glyph{width:24px;height:24px}
+@media (max-width:1180px){.mx-model{grid-template-columns:repeat(3,minmax(0,1fr))}.mx-model::before{display:none}}
+@container (max-width:1000px){.bsf{grid-template-columns:repeat(4,minmax(0,1fr))}.bsf-idea{grid-column:1 / -1}.bsf-stage:nth-child(4)::after,.bsf-stage:nth-child(4)::before{display:none}}
+@container (max-width:760px){.about-lead,.loop-lead{grid-template-columns:1fr}.bsf{grid-template-columns:repeat(2,minmax(0,1fr))}.bsf-stage::after,.bsf-stage::before{display:none}.uxrun,.systems{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){
+  .mx.is-open{grid-template-columns:1fr;gap:24px}
+  .mx-nav{top:var(--head);z-index:5;display:flex;align-items:center;gap:8px;padding-block:10px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .mx-nav::-webkit-scrollbar{display:none}
+  .mx-all{flex:none;justify-content:center;width:40px;min-height:40px;border:1px solid var(--line-2);border-radius:999px}
+  .mx-all span{display:none}
+  .mx-nav ol{display:flex;gap:6px;border:0}
+  .mx-item{display:flex;flex:none;gap:8px;margin:0;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;white-space:nowrap}
+  .mx-item .mx-glyph{display:none}
+  .mx-item[aria-current="page"]{border-color:var(--accent)}
+}
+@media (max-width:760px){
+  .mx-model{grid-template-columns:1fr;gap:12px}
+  .mx-card{grid-template-columns:58px auto minmax(0,1fr);column-gap:14px;padding:16px}
+  .mx-card > *{grid-column:2 / -1}
+  .mx-card .mx-glyph{grid-column:1;grid-row:1 / span 4;width:58px;height:58px;margin:0}
+  .mx-card .mx-glyph .glyph{width:36px;height:36px}
+  .mx-card .mx-n{grid-column:2}
+  .mx-card .mx-t{grid-column:3}
+  .mx-go{margin-block-start:4px}
+  .mx-body .bsf,.mx-body .uxrun,.mx-body .systems{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1188,20 +1256,24 @@ const C = {
   methodSub: L("How I look at a problem, how an engagement runs, the frameworks I build brands and experiences with, and how I find and fix what holds a business back.",
                "كيف أنظر إلى المشكلة، وكيف يسير المشروع، والأطر التي أبني بها العلامات والتجارب، وكيف أجد ما يعيق المنشأة وأعالجه."),
   mnavAria: L("Parts of the method", "أجزاء المنهجية"),
+  mxHint: L("Five parts, one way of working. Open any part to see it in full.", "خمسة أجزاء لطريقة عمل واحدة. افتح أي جزء لتراه كاملًا."),
+  mxOpen: L("Open", "افتح"),
+  mxAll: L("All five parts", "الأجزاء الخمسة"),
+  mxPagerAria: L("Other parts of the method", "أجزاء أخرى من المنهجية"),
   mparts: [
-    { id: "lens", n: "01", t: L("The lens", "العدسة"), h: L("Business design", "تصميم الأعمال"),
+    { id: "lens", n: "01", t: L("The lens", "العدسة"), h: L("Business design", "تصميم الأعمال"), q: L("How I look at a problem", "كيف أنظر إلى المشكلة"),
       sub: L("Business design joins business thinking with design thinking. It looks for the idea people want, the business can sustain and the team can build, then makes it tangible.",
              "يجمع تصميم الأعمال بين تفكير الأعمال والتفكير التصميمي. يبحث عن الفكرة التي يريدها الناس، وتستطيع المنشأة الاستمرار بها، ويقدر الفريق على تنفيذها، ثم يجعلها ملموسة.") },
-    { id: "process", n: "02", t: L("The process", "المسار"), h: L("The 7D route", "مسار 7D"),
+    { id: "process", n: "02", t: L("The process", "المسار"), h: L("The 7D route", "مسار 7D"), q: L("How an engagement runs", "كيف يسير المشروع"),
       sub: L("At Arcan I built the method our engagements run on: seven phases in four systems. A client can enter at any phase.",
                "في أركان بنيت المنهجية التي تقوم عليها مشاريعنا: سبع مراحل ضمن أربعة أنظمة، ويمكن للعميل أن يبدأ من أي مرحلة.") },
-    { id: "brand-strategy", n: "03", t: L("The framework", "الإطار"), h: L("Brand strategy", "استراتيجية العلامة"),
+    { id: "brand-strategy", n: "03", t: L("The framework", "الإطار"), h: L("Brand strategy", "استراتيجية العلامة"), q: L("How I build a brand", "كيف أبني العلامة"),
       sub: L("A framework I built at Arcan and apply with BeStudio: four stages that lead to one brand idea.",
              "إطار بنيته في أركان وأطبّقه مع BeStudio: أربع مراحل تقود إلى فكرة واحدة للعلامة.") },
-    { id: "ux", n: "04", t: L("The experience", "التجربة"), h: L("UX design", "تصميم تجربة المستخدم"),
+    { id: "ux", n: "04", t: L("The experience", "التجربة"), h: L("UX design", "تصميم تجربة المستخدم"), q: L("How a strategy reaches the screen", "كيف تصل الاستراتيجية إلى الشاشة"),
       sub: L("How I take a strategy to the screen: one north star, set by what the business needs and what people need, carried through every flow and touchpoint.",
              "كيف أنقل الاستراتيجية إلى الشاشة: نجم شمال واحد، يحدّده ما تحتاجه المنشأة وما يحتاجه الناس، ويُحمل عبر كل مسار ونقطة تواصل.") },
-    { id: "bottleneck", n: "05", t: L("The loop", "الحلقة"), h: L("The bottleneck loop", "حلقة عنق الزجاجة"),
+    { id: "bottleneck", n: "05", t: L("The loop", "الحلقة"), h: L("The bottleneck loop", "حلقة عنق الزجاجة"), q: L("How I find and fix what holds a business back", "كيف أجد ما يعيق المنشأة وأعالجه"),
       sub: L("How I run every project: fix the one step that holds the business back, prove the fix works, then find the next one.",
              "هكذا أدير كل مشروع: أعالج الخطوة الواحدة التي تعيق المنشأة، وأثبت أن الحل يعمل، ثم أبحث عن التالية.") }
   ],
@@ -1626,7 +1698,7 @@ Object.assign(ICON, {
 const ST_IC = ["flag", "grid", "people", "code"], TOOL_IC = ["layers", "file", "clip", "pen", "cap"],
   SK_IC = ["target", "pen", "eye", "people", "sliders", "chip"], CT_IC = ["mail", "phone", "idcard", "file", "pin"];
 const ic = k => ICON[k] || "";
-const altTitle = v => `<span class="alt" lang="${other()}">${esc(O(v))}</span>`;
+const altTitle = v => `<span class="alt" lang="${other()}" dir="${other() === "ar" ? "rtl" : "ltr"}">${esc(O(v))}</span>`;
 const secHead = (title, sub) => `<header class="sec-head"><h2><span>${t(title)}</span>${altTitle(title)}</h2>${sub ? `<p>${t(sub)}</p>` : ""}</header>`;
 const navLinks = () => C.nav.map(n => `<a href="#${hashFor(n.id)}" data-jump="${n.id}"${n.id === curNav() ? ' aria-current="true"' : ""}>${ic((C.tiles[n.id] || {}).ic)}<span>${t(n.t)}</span></a>`).join("");
 
@@ -1890,11 +1962,26 @@ function range() {
   </div></section>`;
 }
 
-function method() {
+/* Small drawings, one per part of the method, echoing each part's own diagram. */
+function mGlyph(id) {
+  const star = (() => { const pts = []; for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8, r = k % 4 === 0 ? 25 : k % 2 === 0 ? 11 : 5.5; pts.push(`${(32 + r * Math.sin(a)).toFixed(1)},${(32 - r * Math.cos(a)).toFixed(1)}`); } return pts.join(" "); })();
+  const ring = [0, 1, 2, 3, 4, 5].map(i => { const a = (-90 + i * 60) * Math.PI / 180; return `<circle class="${i === 0 ? "a" : "f"}" cx="${(32 + 20 * Math.cos(a)).toFixed(1)}" cy="${(32 + 20 * Math.sin(a)).toFixed(1)}" r="${i === 0 ? 4 : 2.6}"/>`; }).join("");
+  const g = {
+    lens: `<circle cx="25" cy="26" r="13"/><circle cx="39" cy="26" r="13"/><circle cx="32" cy="38.5" r="13"/><circle class="a" cx="32" cy="30" r="2.6"/>`,
+    process: `<path d="M6 32h52"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<circle class="${i === 6 ? "a" : "f"}" cx="${(6 + i * 52 / 6).toFixed(1)}" cy="32" r="${i === 6 ? 4 : 2.6}"/>`).join("")}`,
+    "brand-strategy": `<path d="M8 14 44 32M8 26l36 6M8 38l36-6M8 50l36-18"/><circle class="a" cx="51" cy="32" r="5.5"/>`,
+    ux: `<circle cx="32" cy="32" r="21" class="soft"/><polygon points="${star}"/><circle class="a" cx="32" cy="32" r="2.6"/>`,
+    bottleneck: `<circle cx="32" cy="32" r="20"/>${ring}`
+  };
+  const flip = id === "process" || id === "brand-strategy" ? " mirror" : "";
+  return `<svg class="glyph${flip}" viewBox="0 0 64 64" aria-hidden="true">${g[id] || ""}</svg>`;
+}
+
+function method(onlyPart) {
   const phases = C.systems.flatMap(s => s.ph), Lz = C.lens, B = C.bsf, M = C.mparts;
   let col = 1;
   const sys = C.systems.map(s => { const html = `<span style="grid-column:${col} / span ${s.ph.length}">${t(s.t)}</span>`; col += s.ph.length; return html; }).join("");
-  const part = (p, body) => `<div class="mpart" id="${p.id}">
+  const part = (p, body) => `<div class="mpart" id="part-${p.id}">
       <header class="sub-head mpart-head"><h3><span class="mpart-n">${p.n}</span><span>${t(p.h)}</span>${altTitle(p.h)}</h3><p>${t(p.sub)}</p></header>
       ${body}
     </div>`;
@@ -1961,15 +2048,70 @@ function method() {
       <a class="text-link" href="#${Lp.exLink.to}" data-jump="${Lp.exLink.to}">${t(Lp.exLink.t)}${ICON.arrow}</a>
     </article>
     <p class="sources">${t(Lp.influences)}</p>`;
+  const bodies = { lens, process, "brand-strategy": brand, ux, bottleneck: loop };
+  const partPager = id => {
+    const i = M.findIndex(x => x.id === id), a = M[i - 1], b = M[i + 1];
+    const card = (x, dir) => !x ? "" : `<a class="pnav ${dir}" href="#${hashFor("method", x.id)}" data-jump="${x.id}">
+      ${dir === "prev" ? `<span class="pnav-ic mx-pic">${mGlyph(x.id)}</span>` : ""}
+      <span class="pnav-txt"><span class="pnav-lbl">${dir === "prev" ? ICON.back : ""}${t(dir === "prev" ? C.nav2.prev : C.nav2.next)}${dir === "next" ? ICON.arrow : ""}</span><b>${x.n} · ${t(x.h)}</b></span>
+      ${dir === "next" ? `<span class="pnav-ic mx-pic">${mGlyph(x.id)}</span>` : ""}
+    </a>`;
+    return `<nav class="pager mx-pager" aria-label="${t(C.mxPagerAria)}">${card(a, "prev")}${card(b, "next")}</nav>`;
+  };
+  const partHTML = id => { const x = M.find(y => y.id === id); return part(x, bodies[id]) + partPager(id); };
+  if (onlyPart) return partHTML(onlyPart);
+  const sel = M.some(x => x.id === S.item) ? S.item : null;
+  const model = `<p class="mx-hint">${t(C.mxHint)}</p>
+    <ol class="mx-model" aria-label="${t(C.mnavAria)}">${M.map((x, i) => `<li style="--i:${i}"><a class="mx-card" href="#${hashFor("method", x.id)}" data-jump="${x.id}" data-part-card="${x.id}">
+      <span class="mx-glyph">${mGlyph(x.id)}</span>
+      <span class="mx-n num">${x.n}</span><span class="mx-t">${t(x.t)}</span>
+      <span class="mx-h">${t(x.h)}</span>
+      <span class="mx-q">${t(x.q)}</span>
+      <span class="mx-go">${t(C.mxOpen)}${ICON.arrow}</span>
+    </a></li>`).join("")}</ol>`;
+  const nav = `<nav class="mx-nav" aria-label="${t(C.mnavAria)}">
+      <a class="mx-all" href="#${hashFor("method")}" data-jump="method" aria-label="${t(C.mxAll)}">${ICON.grid}<span>${t(C.mxAll)}</span></a>
+      <ol>${M.map(x => `<li><a class="mx-item" href="#${hashFor("method", x.id)}" data-jump="${x.id}" data-part-card="${x.id}"${x.id === sel ? ' aria-current="page"' : ""}>
+        <span class="mx-glyph">${mGlyph(x.id)}</span><span class="mx-n num">${x.n}</span><span class="mx-h">${t(x.h)}</span></a></li>`).join("")}</ol>
+    </nav>`;
   return `<section class="section" id="method" data-sec><div class="wrap">
     ${secHead(C.methodHead, C.methodSub)}
-    <nav class="mnav" aria-label="${t(C.mnavAria)}">${M.map(p => `<a href="#${p.id}" data-jump="${p.id}"><b>${p.n}</b>${t(p.t)}<span>${t(p.h)}</span></a>`).join("")}</nav>
-    ${part(M[0], lens)}
-    ${part(M[1], process)}
-    ${part(M[2], brand)}
-    ${part(M[3], ux)}
-    ${part(M[4], loop)}
+    <div class="mx${sel ? " is-open" : ""}" id="mx">
+      ${sel ? nav + `<div class="mx-body" id="mx-body">${partHTML(sel)}</div>` : model}
+    </div>
   </div></section>`;
+}
+
+/* Switch between the model and one part without re-rendering the page: the cards glide to the side nav (and back). */
+function methodSwap(prev, next) {
+  const sec = document.getElementById("method"); if (!sec) { render(); return; }
+  let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  const first = {}, de = document.documentElement, y0 = window.scrollY;
+  sec.querySelectorAll("[data-part-card]").forEach(el => { first[el.dataset.partCard] = el.getBoundingClientRect(); });
+  de.style.overflowAnchor = "none"; /* keep Chrome from "holding" the footer in place while the content above it changes height */
+  if (prev && next && sec.querySelector(".mx-body")) {
+    sec.querySelector(".mx-body").innerHTML = method(next);
+    sec.querySelectorAll(".mx-item").forEach(a => { if (a.dataset.partCard === next) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  } else {
+    sec.outerHTML = method();
+    const now = document.getElementById("method");
+    if (!reduce) now.querySelectorAll("[data-part-card]").forEach((el, i) => {
+      const f = first[el.dataset.partCard]; if (!f || !el.animate) return;
+      const l = el.getBoundingClientRect();
+      el.animate([{ transform: `translate(${f.left - l.left}px, ${f.top - l.top}px)`, opacity: .5 }, { transform: "none", opacity: 1 }],
+        { duration: 560, delay: i * 35, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+    });
+  }
+  if (window.scrollY !== y0) window.scrollTo(0, y0);
+  requestAnimationFrame(() => { de.style.overflowAnchor = ""; });
+  const mx = document.getElementById("mx"), cur = document.querySelector(".mx-item[aria-current]");
+  if (cur && cur.scrollIntoView && getComputedStyle(cur.closest("ol")).display === "flex") cur.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+  if (mx) {
+    const top = mx.getBoundingClientRect().top + window.scrollY - headH() - 24;
+    if (window.scrollY > top + 2) window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  }
+  const hd = next ? document.querySelector(".mx-body .mpart-head h3") : document.querySelector(".mx-model .mx-card");
+  if (hd) { if (next) hd.setAttribute("tabindex", "-1"); hd.focus({ preventScroll: true }); }
 }
 
 const status = st => `<span class="status ${st}">${t(C.status[st])}</span>`;
@@ -2130,7 +2272,7 @@ function contact() {
 const VIEWS = ["home", "about", "path", "method", "work", "range", "products", "contact"];
 const curNav = () => S.view === "case" ? "work" : S.view;
 function hashFor(view, item) {
-  const base = view === "case" ? "work-" + item : view;
+  const base = view === "case" ? "work-" + item : view === "method" && item ? item : view;
   if (S.lang === "ar") return view === "home" ? "ar" : "ar-" + base;
   return base;
 }
@@ -2139,7 +2281,7 @@ function resolveId(h) {
   const cid = /^(work|case)-(.+)$/.exec(h);
   if (cid && C.cases.some(c => c.id === cid[2])) return { view: "case", item: cid[2] };
   if (h === "ubmp" || h === "metanoia" || h === "tools") return { view: "products", anchor: h };
-  if (h === "lens" || h === "process" || h === "brand-strategy" || h === "ux" || h === "bottleneck") return { view: "method", anchor: h };
+  if (h === "lens" || h === "process" || h === "brand-strategy" || h === "ux" || h === "bottleneck") return { view: "method", item: h };
   if (h === "permit-concierge") return { view: "work", anchor: h };
   if (/^skill-(strategy|design|technology)$/.test(h)) return { view: "about", anchor: h };
   return { view: VIEWS.includes(h) ? h : "home" };
@@ -2198,7 +2340,11 @@ function jump(id, smooth) {
 let firstRoute = true;
 function route() {
   const r = parseHash();
-  if (r.lang && r.lang !== S.lang) { S.lang = r.lang; try { localStorage.setItem("pf-lang", r.lang); } catch (e) {} }
+  const langChanged = !!(r.lang && r.lang !== S.lang);
+  if (langChanged) { S.lang = r.lang; try { localStorage.setItem("pf-lang", r.lang); } catch (e) {} }
+  if (!firstRoute && !langChanged && S.keepY == null && S.view === "method" && r.view === "method" && (r.item || null) !== S.item && document.getElementById("mx")) {
+    const prev = S.item; S.item = r.item || null; methodSwap(prev, S.item); updateChrome(); return;
+  }
   const moved = r.view !== S.view || (r.item || null) !== S.item;
   S.view = r.view; S.item = r.item || null;
   if (S.view === "case") S.open.add(S.item);
