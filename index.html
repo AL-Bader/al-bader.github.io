@@ -736,19 +736,21 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 .mx-q{font-size:.875rem;line-height:1.5;color:var(--fg-2)}
 .mx-go{display:inline-flex;align-items:center;gap:6px;margin-block-start:10px;font-size:.875rem;font-weight:500}
 .mx-go svg{width:16px;height:16px}
-.mx.is-open{display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px 56px;align-items:start}
-.mx-nav{position:sticky;top:calc(var(--head) + 24px);display:grid;gap:12px}
-.mx-all{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:.875rem;color:var(--fg-2);text-decoration:none}
+.mx.is-open{display:block}
+.mx-nav{position:sticky;top:var(--head);z-index:5;display:flex;align-items:stretch;margin-block-end:40px;background:var(--bg);border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none}
+.mx-nav::-webkit-scrollbar{display:none}
+.mx-all{flex:none;display:grid;place-items:center;width:44px;margin-block:8px;margin-inline-end:8px;padding-inline-end:8px;border-inline-end:1px solid var(--line);border-radius:8px;color:var(--fg-2);text-decoration:none}
 .mx-all svg{width:18px;height:18px}
-.mx-all:hover{color:var(--fg)}
-.mx-nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;border-inline-start:1px solid var(--line-2)}
-.mx-item{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;margin-inline-start:-1px;padding:10px 12px;border-inline-start:2px solid transparent;border-start-end-radius:10px;border-end-end-radius:10px;color:var(--fg-2);text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
-.mx-item .mx-glyph{grid-row:1 / span 2;width:40px;height:40px}
-.mx-item .mx-glyph .glyph{width:24px;height:24px}
-.mx-item .mx-n{align-self:end}
+.mx-all:hover,.mx-all:focus-visible{color:var(--fg);background:var(--raised)}
+.mx-nav ol{flex:1;list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.mx-nav li{flex:1 0 auto;display:flex}
+.mx-item{flex:1;display:grid;grid-template-columns:34px auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;margin-block-end:-1px;padding:12px 12px 10px;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;color:var(--fg-2);text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.mx-item .mx-glyph{grid-row:1 / span 2;width:34px;height:34px}
+.mx-item .mx-glyph .glyph{width:20px;height:20px}
+.mx-item .mx-n{align-self:end;font-size:.6875rem}
 .mx-item .mx-h{align-self:start;font-size:.9375rem;line-height:1.3}
 .mx-item:hover{background:var(--raised);color:var(--fg)}
-.mx-item[aria-current="page"]{background:var(--surface);color:var(--fg);border-inline-start-color:var(--accent)}
+.mx-item[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
 .mx-item[aria-current="page"] .mx-glyph{color:var(--fg);border-color:var(--fg-3)}
 .mx-body{min-width:0;container-type:inline-size}
 .mx-body .mpart{margin:0;padding:0;border:0;animation:viewIn .5s var(--ease) both}
@@ -759,15 +761,9 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 @container (max-width:1000px){.bsf{grid-template-columns:repeat(4,minmax(0,1fr))}.bsf-idea{grid-column:1 / -1}.bsf-stage:nth-child(4)::after,.bsf-stage:nth-child(4)::before{display:none}}
 @container (max-width:760px){.about-lead,.loop-lead{grid-template-columns:1fr}.bsf{grid-template-columns:repeat(2,minmax(0,1fr))}.bsf-stage::after,.bsf-stage::before{display:none}.uxrun,.systems{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){
-  .mx.is-open{grid-template-columns:1fr;gap:24px}
-  .mx-nav{top:var(--head);z-index:5;display:flex;align-items:center;gap:8px;padding-block:10px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-  .mx-nav::-webkit-scrollbar{display:none}
-  .mx-all{flex:none;justify-content:center;width:40px;min-height:40px;border:1px solid var(--line-2);border-radius:999px}
-  .mx-all span{display:none}
-  .mx-nav ol{display:flex;gap:6px;border:0}
-  .mx-item{display:flex;flex:none;gap:8px;margin:0;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;white-space:nowrap}
+  .mx-nav li{flex:none}
+  .mx-item{display:flex;align-items:baseline;gap:8px;padding:12px 10px 10px}
   .mx-item .mx-glyph{display:none}
-  .mx-item[aria-current="page"]{border-color:var(--accent)}
 }
 @media (max-width:760px){
   .mx-model{grid-template-columns:1fr;gap:12px}
@@ -2070,7 +2066,7 @@ function method(onlyPart) {
       <span class="mx-go">${t(C.mxOpen)}${ICON.arrow}</span>
     </a></li>`).join("")}</ol>`;
   const nav = `<nav class="mx-nav" aria-label="${t(C.mnavAria)}">
-      <a class="mx-all" href="#${hashFor("method")}" data-jump="method" aria-label="${t(C.mxAll)}">${ICON.grid}<span>${t(C.mxAll)}</span></a>
+      <a class="mx-all" href="#${hashFor("method")}" data-jump="method" aria-label="${t(C.mxAll)}" title="${t(C.mxAll)}">${ICON.grid}</a>
       <ol>${M.map(x => `<li><a class="mx-item" href="#${hashFor("method", x.id)}" data-jump="${x.id}" data-part-card="${x.id}"${x.id === sel ? ' aria-current="page"' : ""}>
         <span class="mx-glyph">${mGlyph(x.id)}</span><span class="mx-n num">${x.n}</span><span class="mx-h">${t(x.h)}</span></a></li>`).join("")}</ol>
     </nav>`;
@@ -2105,7 +2101,8 @@ function methodSwap(prev, next) {
   if (window.scrollY !== y0) window.scrollTo(0, y0);
   requestAnimationFrame(() => { de.style.overflowAnchor = ""; });
   const mx = document.getElementById("mx"), cur = document.querySelector(".mx-item[aria-current]");
-  if (cur && cur.scrollIntoView && getComputedStyle(cur.closest("ol")).display === "flex") cur.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+  const strip = cur && cur.closest(".mx-nav");
+  if (strip && strip.scrollWidth > strip.clientWidth + 1 && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
   if (mx) {
     const top = mx.getBoundingClientRect().top + window.scrollY - headH() - 24;
     if (window.scrollY > top + 2) window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
