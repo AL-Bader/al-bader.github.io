@@ -776,6 +776,72 @@ h1,h2,h3,h4{font-weight:500;text-wrap:balance}
   .mx-go{margin-block-start:4px}
   .mx-body .bsf,.mx-body .uxrun,.mx-body .systems{grid-template-columns:1fr}
 }
+/* Method parts: title centred, content below */
+.mx-body .mpart-head{justify-items:center;text-align:center}
+.mx-body .mpart-head h3{justify-content:center}
+.mx-body .mpart-head p{margin-inline:auto}
+/* Method 05: the loop on the RACE value stream */
+.lx{display:grid;gap:8px}
+.lx-fig{margin:0}
+.lx-svg{display:block;width:100%;height:auto;direction:ltr;overflow:visible}
+.lx-compact{display:none;max-width:440px;margin-inline:auto}
+@container (max-width:760px){.lx-wide{display:none}.lx-compact{display:block}}
+.lx-line{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.lx-br{fill:none;stroke:var(--fg-3);stroke-width:1}
+.lx-br-t{font-family:var(--sans);font-size:12.5px;fill:var(--fg-3);text-anchor:middle}
+.lx-node,.lx-step{cursor:pointer;outline:none}
+.lx-node .hit,.lx-step .hit{fill:transparent}
+.lx-node .dot{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.5;transition:stroke .2s,fill .2s}
+.lx-node .ic{fill:none;stroke:var(--fg-2);stroke-width:1.5}
+.lx-node .ic-dot{fill:var(--accent)}
+.lx-nk{font-family:var(--mono);font-size:14px;font-weight:500;fill:var(--fg);text-anchor:middle;pointer-events:none}
+.lx-nl{font-family:var(--sans);font-size:13px;fill:var(--fg-2);text-anchor:middle;transition:opacity .3s,fill .2s;pointer-events:none}
+.lx-node:hover .dot,.lx-node:focus-visible .dot{stroke:var(--fg)}
+.lx-node:focus-visible .dot,.lx-step:focus-visible .dot{stroke-width:2.5}
+.lx-node.on .dot{stroke:var(--accent);stroke-width:2}
+.lx-node.on .lx-nk{fill:var(--accent)}
+.lx-wide .lx-node.on .lx-nl{opacity:0}
+.lx-compact .lx-node.on .lx-nl{fill:var(--fg);font-weight:500}
+.lx-stem{fill:none;stroke:var(--accent);stroke-width:1.25;stroke-dasharray:3 4;transition:d .6s var(--ease)}
+.lx-ring{transition:transform .75s var(--ease)}
+.lx-ringc{fill:none;stroke:var(--line-2)}
+.lx-arc{fill:none;stroke:var(--fg-2);stroke-width:1.25}
+.lx-ring .chev{fill:none;stroke:var(--fg-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lx-ring .runner{fill:var(--accent)}
+.lx-core-bg{fill:var(--bg);stroke:var(--accent);stroke-width:1.25}
+.lx-c1,.lx-c2{font-family:var(--sans);font-size:14px;font-weight:500;fill:var(--fg);text-anchor:middle;pointer-events:none}
+.lx-c1.k{font-family:var(--mono);font-size:30px;fill:var(--accent)}
+.lx-step .dot{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.25;transition:fill .2s,stroke .2s}
+.lx-step text{font-family:var(--mono);font-size:12px;fill:var(--fg);text-anchor:middle;pointer-events:none;transition:fill .2s}
+.lx-step:hover .dot{stroke:var(--fg)}
+.lx-step.on .dot{fill:var(--accent);stroke:var(--accent)}
+.lx-step.on text{fill:var(--bg)}
+.lx-sl{font-family:var(--sans);font-size:12.5px;fill:var(--fg-2);pointer-events:none}
+.lx-sl.on{fill:var(--fg);font-weight:500}
+.lx-panel{display:grid;justify-items:center;min-height:230px;padding-block-start:8px;text-align:center}
+.lx-card{display:grid;justify-items:center;gap:10px;max-width:68ch;animation:viewIn .4s var(--ease) both}
+.lx-kick{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;color:var(--fg-3)}
+.lx-letter{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--accent);border-radius:50%;font-family:var(--mono);font-size:.8125rem;color:var(--accent)}
+.lx-card h4{font-size:1.375rem;font-weight:500;letter-spacing:-.01em}
+.lx-lead{max-width:50ch;font-size:clamp(1.125rem,1.6vw,1.3125rem);line-height:1.5}
+.lx-q{font-size:1rem}
+.lx-d{max-width:62ch;font-size:.9375rem;color:var(--fg-2)}
+.lx-hint{font-size:.8125rem;color:var(--fg-3)}
+.lx-metrics{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.lx-metrics .lbl{margin:0;margin-inline-end:4px}
+.lx-stepnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;width:100%;margin-block-start:8px}
+.lx-sb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--fg-2);font:inherit;font-size:.8125rem;cursor:pointer}
+.lx-sb:hover,.lx-sb:focus-visible{border-color:var(--fg-3);color:var(--fg)}
+.lx-sb svg{width:14px;height:14px}
+.lx-applied{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin-block-start:16px}
+.lx-applied .lbl{margin:0}
+.lx-src{margin-inline:auto;text-align:center}
+.more-loop{margin-block-start:4px}
+.more-loop summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;list-style:none;font-weight:500;color:var(--fg)}
+.more-loop summary::-webkit-details-marker{display:none}
+.more-loop summary svg{width:16px;height:16px;transition:transform .2s}
+.more-loop[open] summary svg{transform:rotate(180deg)}
+.more-loop .loop-ex-rows{margin-block:8px 12px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1198,6 +1264,7 @@ const C = {
       t: L("Designed an AI concierge for the Saudi Arcan website, with WhatsApp to follow. It works out which building permit or violation fix a client needs, lists the documents and fee, and hands accepted cases to the team as projects the client tracks in the portal. Built the bilingual prototype, the solution brief, the permit and violation catalog templates, and a workshop to turn the architects’ knowledge into the rules it follows.",
            "صمّمت مساعدًا ذكيًا لموقع أركان السعودية، يليه واتساب. يحدّد الرخصة الإنشائية أو معالجة المخالفة التي يحتاجها العميل، ويعرض المستندات والرسوم، ويسلّم الحالات المقبولة للفريق كمشاريع يتابعها العميل في البوابة. وبنيت النموذج الأولي ثنائي اللغة، وملخص الحل، وقوالب دليلَي الرخص والمخالفات، وورشة لتحويل معرفة المهندسين إلى القواعد التي يتبعها."),
       q: L("Guided diagnosis, not an open chatbot: every answer cites its source, and risky cases go straight to a person.", "تشخيص موجَّه لا محادثة مفتوحة: كل إجابة تذكر مصدرها، والحالات الخطرة تذهب مباشرة إلى موظف."),
+      loop: true,
       rel: [{ to: "skill-technology", t: L("Technology skill", "مهارة التقنية") }, { to: "bottleneck", t: L("The bottleneck loop", "حلقة عنق الزجاجة") }] },
     { yr: "2026", client: L("Mulkia Investment", "مُلكيّة للاستثمار"), disc: L("Brand discovery, audit & positioning", "استكشاف العلامة وتدقيقها وتموضعها"), sector: L("Investment house", "شركة استثمار"), with: "BeStudio",
       t: L("Audited six areas of existing material and interviewed the leadership, then defined positioning, values, archetype and voice for a multi-product investment house that many saw only as a real-estate firm.",
@@ -1300,11 +1367,60 @@ const C = {
     ],
     raceHead: L("Where bottlenecks usually hide", "أين تختبئ أعناق الزجاجة عادةً"),
     race: [
-      { k: "R", t: L("Reach", "الوصول"), p: L("How many people see the business?", "كم شخصًا يرى المنشأة؟") },
-      { k: "A", t: L("Acquire", "الاستقطاب"), p: L("How much of that attention turns into enquiries, meetings and intake forms?", "كم من هذا الانتباه يتحول إلى استفسارات واجتماعات ونماذج طلب؟") },
-      { k: "C", t: L("Convert", "التحويل"), p: L("How much of that interest turns into revenue?", "كم من هذا الاهتمام يتحول إلى إيراد؟") },
-      { k: "E", t: L("Expand", "التوسّع"), p: L("How much more value comes from existing clients, through repeat work and lifetime value?", "كم قيمة إضافية تأتي من العملاء الحاليين، عبر الأعمال المتكررة وقيمة العميل على المدى الطويل؟") }
+      { id: "reach", k: "R", t: L("Reach", "الوصول"), p: L("How many people see the business?", "كم شخصًا يرى المنشأة؟"),
+        d: L("The bottleneck is visibility: the right people don’t know the business exists, so everything after it starves.", "عنق الزجاجة هنا هو الظهور: الأشخاص المناسبون لا يعرفون بوجود المنشأة، فيجفّ كل ما بعده."),
+        m: [L("Audience reached", "الجمهور الذي وصلنا إليه"), L("Site and profile visits", "زيارات الموقع والحسابات"), L("Share of search", "حصة البحث")],
+        steps: [
+          L("I count who sees the business on each channel and find the one that should bring people in but doesn’t.", "أحصي من يرى المنشأة في كل قناة، وأجد القناة التي يُفترض أن تجلب الناس ولا تفعل."),
+          L("I set a reach goal and break it down: which audience, which channel, which message, and what gets done each week.", "أضع هدفًا للوصول وأفكّكه: أي جمهور، وأي قناة، وأي رسالة، وما الذي يُنجز كل أسبوع."),
+          L("I build the content or channel system that closes that one gap, starting from what already reaches people.", "أبني نظام المحتوى أو القناة الذي يسدّ تلك الفجوة وحدها، بدءًا مما يصل إلى الناس فعلًا."),
+          L("I hand over the calendar, accounts and templates, so the team keeps publishing without me.", "أسلّم التقويم والحسابات والقوالب، ليواصل الفريق النشر من دوني."),
+          L("I track reach and visits every week and test one change at a time: a headline, a format, a channel.", "أتابع الوصول والزيارات كل أسبوع، وأختبر تغييرًا واحدًا في كل مرة: عنوانًا، أو صيغة، أو قناة."),
+          L("What works becomes the team’s playbook. Then I check where the bottleneck moved, usually to Acquire.", "ما ينجح يصبح دليل عمل للفريق. ثم أتحقق إلى أين انتقل عنق الزجاجة، وغالبًا إلى الاستقطاب.")
+        ] },
+      { id: "acquire", k: "A", t: L("Acquire", "الاستقطاب"), p: L("How much of that attention turns into enquiries, meetings and intake forms?", "كم من هذا الانتباه يتحول إلى استفسارات واجتماعات ونماذج طلب؟"),
+        d: L("The attention is there, but it leaks before anyone raises a hand: an unclear offer, a slow reply, a form people abandon.", "الانتباه موجود، لكنه يتسرّب قبل أن يبادر أحد: عرض غير واضح، أو ردّ بطيء، أو نموذج يتركه الناس قبل إكماله."),
+        m: [L("Enquiries", "الاستفسارات"), L("Meetings booked", "الاجتماعات المحجوزة"), L("Form completion", "نسبة إكمال النماذج")],
+        steps: [
+          L("I measure how many visitors become enquiries, meetings or forms, and find the step where most of them drop off.", "أقيس كم من الزوار يتحولون إلى استفسارات أو اجتماعات أو نماذج، وأجد الخطوة التي يتسرّب عندها معظمهم."),
+          L("I start from “every serious enquiry gets an answer” and break it into the replies, forms and follow-ups it needs.", "أبدأ من «كل استفسار جادّ يلقى ردًّا»، وأفكّكه إلى الردود والنماذج والمتابعات التي يحتاجها."),
+          L("I build the intake: a clear offer, a short form, an instant reply, or an assistant that answers at any hour.", "أبني مدخل الاستقبال: عرضًا واضحًا، ونموذجًا قصيرًا، وردًّا فوريًا، أو مساعدًا يجيب في أي ساعة."),
+          L("I hand over the intake flow, scripts and routing rules, so every enquiry reaches the right person.", "أسلّم مسار الاستقبال والنصوص وقواعد التوجيه، ليصل كل استفسار إلى الشخص المناسب."),
+          L("I track the enquiry rate and score the replies. For an AI assistant, I run the same questions again and again and grade every answer.", "أتابع معدل الاستفسارات وأقيّم الردود. وفي المساعد الذكي، أطرح الأسئلة نفسها مرارًا وأقيّم كل إجابة."),
+          L("The best replies become the team’s standard. Then I check whether Convert is now the slowest step.", "تصبح أفضل الردود معيارًا للفريق. ثم أتحقق هل أصبح التحويل الآن أبطأ خطوة.")
+        ] },
+      { id: "convert", k: "C", t: L("Convert", "التحويل"), p: L("How much of that interest turns into revenue?", "كم من هذا الاهتمام يتحول إلى إيراد؟"),
+        d: L("Interested people don’t buy: proposals stall, prices confuse, decisions drag on.", "المهتمون لا يشترون: العروض تتعطّل، والأسعار تُربك، والقرار يطول."),
+        m: [L("Close rate", "نسبة الإغلاق"), L("Time from quote to win", "المدة من العرض إلى الفوز"), L("Average deal size", "متوسط قيمة الصفقة")],
+        steps: [
+          L("I follow enquiries through quote and decision, and find where deals stall or die.", "أتتبّع الاستفسارات حتى العرض والقرار، وأجد أين تتعطّل الصفقات أو تموت."),
+          L("I break “close more of the right deals” into actions: qualify earlier, simplify pricing, shorten the proposal.", "أفكّك «إغلاق المزيد من الصفقات المناسبة» إلى إجراءات: تأهيل أبكر، وتسعير أبسط، وعرض أقصر."),
+          L("I build the proposal templates, fixed packages or pricing tools that remove that friction.", "أبني قوالب العروض أو الباقات الثابتة أو أدوات التسعير التي تزيل ذلك الاحتكاك."),
+          L("I hand over the templates and pricing logic, so anyone on the team quotes the same way.", "أسلّم القوالب ومنطق التسعير، ليقدّم أي فرد في الفريق العرض بالطريقة نفسها."),
+          L("I track close rate and time to close, test one change per cycle, and keep what moves the number.", "أتابع نسبة الإغلاق ومدته، وأختبر تغييرًا واحدًا في كل دورة، وأحتفظ بما يحرّك الرقم."),
+          L("How the best sellers handle objections becomes shared scripts. Then I look for the next bottleneck.", "تتحول طريقة أفضل البائعين في الرد على الاعتراضات إلى نصوص مشتركة. ثم أبحث عن عنق الزجاجة التالي.")
+        ] },
+      { id: "expand", k: "E", t: L("Expand", "التوسّع"), p: L("How much more value comes from existing clients, through repeat work and lifetime value?", "كم قيمة إضافية تأتي من العملاء الحاليين، عبر الأعمال المتكررة وقيمة العميل على المدى الطويل؟"),
+        d: L("Clients buy once and leave: no next step, no reason to return, no referral.", "العميل يشتري مرة ثم يرحل: لا خطوة تالية، ولا سبب للعودة، ولا توصية."),
+        m: [L("Repeat rate", "نسبة تكرار الشراء"), L("Lifetime value", "قيمة العميل على المدى الطويل"), L("Referrals", "التوصيات")],
+        steps: [
+          L("I look at what happens after the first sale: who comes back, who refers, and where clients go quiet.", "أنظر إلى ما يحدث بعد البيع الأول: من يعود، ومن يوصي، وأين يصمت العملاء."),
+          L("I break “more value from each client” into concrete moments: onboarding, check-ins, the next offer.", "أفكّك «قيمة أكبر من كل عميل» إلى لحظات محددة: الاستقبال، والمتابعة الدورية، والعرض التالي."),
+          L("I build the follow-up system: updates clients can track, renewal reminders, a clear next service.", "أبني نظام المتابعة: تحديثات يتابعها العميل، وتذكيرات بالتجديد، وخدمة تالية واضحة."),
+          L("I hand over the follow-up rhythm and templates, so every client gets the same care.", "أسلّم إيقاع المتابعة وقوالبها، لينال كل عميل العناية نفسها."),
+          L("I track repeat work, lifetime value and referrals, and improve the moments that move them.", "أتابع الأعمال المتكررة وقيمة العميل والتوصيات، وأحسّن اللحظات التي تحرّكها."),
+          L("What keeps the best clients coming back is shared with the whole team. Then the loop starts again at Reach.", "يُشارَك ما يجعل أفضل العملاء يعودون مع الفريق كله. ثم تبدأ الحلقة من جديد عند الوصول.")
+        ] }
     ],
+    lineLbl: L("RACE: the value stream of any business", "RACE: سلسلة القيمة في أي منشأة"),
+    genShort: L("The loop", "الحلقة"),
+    stageK: L("Stage of the value stream", "مرحلة من سلسلة القيمة"),
+    measureK: L("What I measure", "ما أقيسه"),
+    hintGen: L("Choose a stage on the line, or a step on the ring.", "اختر مرحلة على الخط، أو خطوة على الحلقة."),
+    hintStage: L("Choose a step on the ring to see how it works in this stage.", "اختر خطوة على الحلقة لترى كيف تعمل في هذه المرحلة."),
+    lxAria: L("The bottleneck loop on the RACE value stream. Choose a stage or a step.", "حلقة عنق الزجاجة على سلسلة القيمة RACE. اختر مرحلة أو خطوة."),
+    appliedLbl: L("See it applied", "شاهد تطبيقها"),
+    exSummary: L("How it ran through the bottleneck loop", "كيف سار عبر حلقة عنق الزجاجة"),
     rule: L("Most businesses are limited by how much they sell, not by how well they deliver, so I look at the front end first.",
             "تُحدّ معظم المنشآت بحجم ما تبيعه، لا بجودة ما تقدّمه، لذا أبدأ بالنظر في الواجهة الأمامية."),
     exLbl: L("Worked example", "مثال تطبيقي"),
@@ -1646,7 +1762,7 @@ const C = {
 const IMG = "img/";
 /* Which case studies are featured, in order. Mulkia's full case stays in C.cases but now appears under "More engagements". */
 const CASE_ORDER = ["aro", "amlak", "gamra", "sme", "waqf", "ry", "elaa", "bench", "arcan"];
-const S = { lang: "en", view: null, item: null, open: new Set(), gal: {}, menu: false, anchor: null, keepY: null };
+const S = { lang: "en", view: null, item: null, open: new Set(), gal: {}, menu: false, anchor: null, keepY: null, lx: { stage: "gen", step: null } };
 const isL = v => v && typeof v === "object" && "en" in v;
 const T = v => isL(v) ? (v[S.lang] ?? v.en) : v;
 const O = v => isL(v) ? v[S.lang === "ar" ? "en" : "ar"] : "";
@@ -1773,6 +1889,14 @@ function caseSheet(c, idx) {
 
 const casesOrdered = () => CASE_ORDER.map(id => C.cases.find(c => c.id === id)).filter(Boolean);
 
+function moreLoop() {
+  const Lp = C.loop;
+  return `<details class="more-loop"><summary>${t(Lp.exSummary)}${ICON.chev}</summary>
+      <ol class="loop-ex-rows">${Lp.ex.map(r => `<li><span class="num">${r.n}</span><div><p class="ex-k">${t(r.k)}<span class="status ${{ done: "live", progress: "pilot", next: "dev" }[r.st]}">${t(Lp.st[r.st])}</span></p><p class="ex-p">${t(r.p)}</p></div></li>`).join("")}</ol>
+      <div class="loop-measure"><span class="lbl">${t(Lp.measureLbl)}</span>${Lp.measure.map(m => `<span class="chip">${t(m)}</span>`).join("")}</div>
+    </details>`;
+}
+
 function moreList() {
   return `<div class="more">
       <div class="more-head"><h3>${t(C.moreHead)}</h3>${altTitle(C.moreHead)}</div>
@@ -1780,7 +1904,7 @@ function moreList() {
       <div class="more-list">${C.more.map(m => `<div class="more-item"${m.id ? ` id="${m.id}"` : ""}>
         <div class="yr num">${esc(m.yr)}</div>
         <div><h4>${t(m.client)}</h4><p class="d">${t(m.disc)}</p><p class="sec">${t(m.sector)}${m.with ? ` · ${t(C.withShort)} ${t(m.with)}` : ""}</p>${m.st ? `<p class="more-st">${status(m.st)}</p>` : ""}</div>
-        <div class="t"><p>${t(m.t)}</p>${m.q ? `<p class="q">${t(m.q)}</p>` : ""}${m.rel ? `<p class="proofs more-rel"><span class="lbl">${t(C.relLbl)}</span>${m.rel.map(l => `<a class="text-link" href="#${l.to}" data-jump="${l.to}">${t(l.t)}${ICON.arrow}</a>`).join("")}</p>` : ""}</div>
+        <div class="t"><p>${t(m.t)}</p>${m.q ? `<p class="q">${t(m.q)}</p>` : ""}${m.loop ? moreLoop() : ""}${m.rel ? `<p class="proofs more-rel"><span class="lbl">${t(C.relLbl)}</span>${m.rel.map(l => `<a class="text-link" href="#${l.to}" data-jump="${l.to}">${t(l.t)}${ICON.arrow}</a>`).join("")}</p>` : ""}</div>
       </div>`).join("")}</div>
     </div>`;
 }
@@ -1911,30 +2035,92 @@ function triVisual() {
   </svg></figure>`;
 }
 
-/* The bottleneck loop: six numbered steps on a ring, drawn clockwise (counter-clockwise in Arabic). */
-function loopVisual() {
-  const Lp = C.loop, rtl = S.lang === "ar", dir = rtl ? -1 : 1, cx = 220, cy = 200, R = 118;
-  const ang = i => (-90 + dir * i * 60) * Math.PI / 180;
-  const pt = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-  const f = n => n.toFixed(1);
+/* The bottleneck loop on the RACE value stream: five nodes on a line (the loop in general, then Reach, Acquire,
+   Convert, Expand). The six-step ring sits on the selected node (wide) or hangs under the line (compact). */
+const LX_IDS = ["gen", "reach", "acquire", "convert", "expand"];
+function lxGeo(mode) {
+  const rtl = S.lang === "ar";
+  if (mode === "wide") {
+    const xs = [160, 380, 600, 820, 1040].map(x => rtl ? 1200 - x : x), y = 182;
+    return { W: 1200, H: 340, xs, y, R: 80, lr: 110, core: 50, ring: id => [xs[LX_IDS.indexOf(id)], y] };
+  }
+  const xs = [44, 122, 200, 278, 356].map(x => rtl ? 400 - x : x), y = 56;
+  return { W: 400, H: 460, xs, y, R: 94, lr: 124, core: 54, ring: () => [200, 286] };
+}
+function lxStem(g) { const x = g.xs[LX_IDS.indexOf(S.lx.stage)], end = 286 - g.lr - 22; return `M${x} ${g.y + 44} C${x} ${g.y + 80} 200 ${end - 34} 200 ${end}`; }
+function lxCoreTexts() {
+  const Lp = C.loop, st = Lp.race.find(z => z.id === S.lx.stage);
+  return st ? [st.k, T(st.t), true] : [T(Lp.core[0]), T(Lp.core[1]), false];
+}
+function lxSVG(mode) {
+  const Lp = C.loop, g = lxGeo(mode), wide = mode === "wide", rtl = S.lang === "ar", dir = rtl ? -1 : 1, f = n => n.toFixed(1);
   let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  const ring = `M${cx} ${cy - R} A${R} ${R} 0 1 ${rtl ? 0 : 1} ${rtl ? cx + .1 : cx - .1} ${cy - R}`;
-  const chev = Lp.steps.map((x, i) => { const a = ang(i + .5), [px, py] = pt(a, R);
-    return `<path class="chev" d="M-3.5 -5 L2 0 L-3.5 5" transform="translate(${f(px)} ${f(py)}) rotate(${f(a * 180 / Math.PI + dir * 90)})"/>`; }).join("");
-  const nodes = Lp.steps.map((x, i) => { const [px, py] = pt(ang(i), R);
-    return `<g class="node${i === 0 ? " first" : ""}" style="--i:${i}"><circle cx="${f(px)}" cy="${f(py)}" r="19"/><text x="${f(px)}" y="${f(py + 4)}">${String(i + 1).padStart(2, "0")}</text></g>`; }).join("");
-  const labs = Lp.steps.map((x, i) => { const a = ang(i), [px, py] = pt(a, R + 34), c = Math.cos(a), top = Math.sin(a) < 0;
-    const mid = Math.abs(c) < .2, anchor = mid ? "middle" : c > 0 ? "start" : "end", y = mid ? (top ? py : py + 10) : py + 4.5;
-    return `<text class="lab" style="--i:${i}" x="${f(px)}" y="${f(y)}" text-anchor="${anchor}">${t(x.s)}</text>`; }).join("");
-  return `<figure class="loop" role="img" aria-label="${t(Lp.aria)}"><svg viewBox="0 0 440 400" aria-hidden="true">
-    <circle class="ring" cx="${cx}" cy="${cy}" r="${R}"/>
-    <path class="arc" d="${ring}"/>
-    ${chev}
-    ${reduce ? "" : `<circle class="runner" r="4.5"><animateMotion dur="18s" repeatCount="indefinite" path="${ring}"/></circle>`}
-    ${nodes}${labs}
-    <circle class="pulse" cx="${cx}" cy="${cy}" r="62"/>
-    <text class="core" x="${cx}" y="${cy - 3}">${t(Lp.core[0])}</text><text class="core" x="${cx}" y="${cy + 16}">${t(Lp.core[1])}</text>
-  </svg></figure>`;
+  const R = g.R, ang = i => (-90 + dir * i * 60) * Math.PI / 180, pad = i => String(i + 1).padStart(2, "0");
+  const ringPath = `M0 ${-R} A${R} ${R} 0 1 ${rtl ? 0 : 1} ${rtl ? .1 : -.1} ${-R}`;
+  const [rx, ry] = g.ring(S.lx.stage), [c1, c2, isK] = lxCoreTexts();
+  const lo = Math.min(g.xs[1], g.xs[4]), hi = Math.max(g.xs[1], g.xs[4]);
+  const bracket = wide
+    ? `<path class="lx-br" d="M${lo - 44} 52 V42 H${hi + 44} V52"/><text class="lx-br-t" x="${(lo + hi) / 2}" y="30"${rtl ? ' style="direction:rtl"' : ""}>${t(Lp.lineLbl)}</text>`
+    : `<path class="lx-br" d="M${lo - 20} 26 V20 H${hi + 20} V26"/><text class="lx-br-t" x="${(lo + hi) / 2}" y="13">RACE</text>`;
+  const nodes = LX_IDS.map((id, i) => {
+    const x = g.xs[i], y = g.y, st = Lp.race.find(z => z.id === id), gen = id === "gen", on = id === S.lx.stage;
+    const name = gen ? `${T(Lp.core[0])} ${T(Lp.core[1])}` : T(st.t);
+    const lab = wide
+      ? (gen ? `<text class="lx-nl" x="${x}" y="${y + 40}">${t(Lp.core[0])}</text><text class="lx-nl" x="${x}" y="${y + 57}">${t(Lp.core[1])}</text>` : `<text class="lx-nl" x="${x}" y="${y + 42}">${t(st.t)}</text>`)
+      : `<text class="lx-nl" x="${x}" y="${y + 36}">${gen ? t(Lp.genShort) : t(st.t)}</text>`;
+    return `<g class="lx-node${on ? " on" : ""}${gen ? " gen" : ""}" data-lx-stage="${id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(name)}">
+      <circle class="hit" cx="${x}" cy="${y}" r="${wide ? 34 : 24}"/><circle class="dot" cx="${x}" cy="${y}" r="${wide ? 19 : 16}"/>
+      ${gen ? `<circle class="ic" cx="${x}" cy="${y}" r="${wide ? 8 : 7}"/><circle class="ic-dot" cx="${x}" cy="${y - (wide ? 8 : 7)}" r="2.6"/>` : `<text class="lx-nk" x="${x}" y="${y + 5}">${st.k}</text>`}
+      ${lab}</g>`;
+  }).join("");
+  const chev = [0, 1, 2, 3, 4, 5].map(i => { const a = ang(i + .5);
+    return `<path class="chev" d="M-3.5 -5 L2 0 L-3.5 5" transform="translate(${f(R * Math.cos(a))} ${f(R * Math.sin(a))}) rotate(${f(a * 180 / Math.PI + dir * 90)})"/>`; }).join("");
+  const steps = Lp.steps.map((x, i) => { const a = ang(i), px = R * Math.cos(a), py = R * Math.sin(a), on = S.lx.step === i;
+    return `<g class="lx-step${on ? " on" : ""}" data-lx-step="${i}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(`${pad(i)} ${T(x.t)}`)}">
+      <circle class="hit" cx="${f(px)}" cy="${f(py)}" r="23"/><circle class="dot" cx="${f(px)}" cy="${f(py)}" r="16"/><text x="${f(px)}" y="${f(py + 4)}">${pad(i)}</text></g>`; }).join("");
+  const labs = Lp.steps.map((x, i) => { const a = ang(i), c = Math.cos(a), top = Math.sin(a) < 0, mid = Math.abs(c) < .2;
+    const px = g.lr * c, py = g.lr * Math.sin(a), y = mid ? (top ? py + 2 : py + 10) : py + 4.5;
+    return `<text class="lx-sl${S.lx.step === i ? " on" : ""}" data-i="${i}" x="${f(px)}" y="${f(y)}" text-anchor="${mid ? "middle" : c > 0 ? "start" : "end"}">${t(x.s)}</text>`; }).join("");
+  return `<svg class="lx-svg lx-${mode}" data-mode="${mode}" viewBox="0 0 ${g.W} ${g.H}" role="group" aria-label="${t(Lp.lxAria)}">
+    ${bracket}<path class="lx-line" d="M${Math.min(...g.xs)} ${g.y} H${Math.max(...g.xs)}"/>
+    ${wide ? "" : `<path class="lx-stem" d="${lxStem(g)}"/>`}
+    ${nodes}
+    <g class="lx-ring" style="transform:translate(${rx}px,${ry}px)">
+      <circle class="lx-ringc" r="${R}"/><path class="lx-arc" d="${ringPath}"/>${chev}
+      ${reduce ? "" : `<circle class="runner" r="4"><animateMotion dur="18s" repeatCount="indefinite" path="${ringPath}"/></circle>`}
+      <circle class="lx-core-bg" r="${g.core}"/>
+      <text class="lx-c1${isK ? " k" : ""}" x="0" y="${isK ? 6 : -3}">${esc(c1)}</text><text class="lx-c2" x="0" y="${isK ? 26 : 15}">${esc(c2)}</text>
+      ${steps}${labs}
+    </g>
+  </svg>`;
+}
+function lxPanel() {
+  const Lp = C.loop, st = Lp.race.find(z => z.id === S.lx.stage), k = S.lx.step, pad = i => String(i + 1).padStart(2, "0");
+  if (k == null && !st) return `<div class="lx-card gen"><p class="lx-kick">${t(Lp.core[0])} ${t(Lp.core[1])}</p><p class="lx-lead">${t(Lp.intro)}</p><p class="lx-d">${t(Lp.rule)}</p><p class="lx-hint">${t(Lp.hintGen)}</p></div>`;
+  if (k == null) return `<div class="lx-card"><p class="lx-kick"><span class="lx-letter">${st.k}</span>${t(Lp.stageK)}</p><h4>${t(st.t)}</h4><p class="lx-q">${t(st.p)}</p><p class="lx-d">${t(st.d)}</p>
+    <div class="lx-metrics"><span class="lbl">${t(Lp.measureK)}</span>${st.m.map(m => `<span class="chip">${t(m)}</span>`).join("")}</div><p class="lx-hint">${t(Lp.hintStage)}</p></div>`;
+  const s = Lp.steps[k], a = k > 0 ? k - 1 : null, b = k < 5 ? k + 1 : null;
+  const nav = `<div class="lx-stepnav">${a != null ? `<button type="button" class="lx-sb" data-lx-step="${a}">${ICON.back}<span>${pad(a)} ${t(Lp.steps[a].t)}</span></button>` : "<span></span>"}${b != null ? `<button type="button" class="lx-sb" data-lx-step="${b}"><span>${pad(b)} ${t(Lp.steps[b].t)}</span>${ICON.arrow}</button>` : "<span></span>"}</div>`;
+  return `<div class="lx-card"><p class="lx-kick">${st ? `<span class="lx-letter">${st.k}</span>${t(st.t)}` : `${t(Lp.core[0])} ${t(Lp.core[1])}`}<span aria-hidden="true">·</span><span class="num">${pad(k)}</span></p>
+    <h4>${t(s.t)}</h4><p class="lx-d">${t(st ? st.steps[k] : s.p)}</p>${nav}</div>`;
+}
+/* Select a stage (the ring glides to it) or a step (its explanation for that stage shows below). */
+function lxSet(stage, step) {
+  if (stage != null) S.lx.stage = stage;
+  S.lx.step = step;
+  const box = document.getElementById("lx"); if (!box) return;
+  const [c1, c2, isK] = lxCoreTexts();
+  box.querySelectorAll(".lx-svg").forEach(svg => {
+    const g = lxGeo(svg.dataset.mode), [rx, ry] = g.ring(S.lx.stage);
+    svg.querySelector(".lx-ring").style.transform = `translate(${rx}px,${ry}px)`;
+    const stem = svg.querySelector(".lx-stem"); if (stem) stem.setAttribute("d", lxStem(g));
+    const t1 = svg.querySelector(".lx-c1"), t2 = svg.querySelector(".lx-c2");
+    t1.textContent = c1; t1.classList.toggle("k", isK); t1.setAttribute("y", isK ? 6 : -3); t2.textContent = c2; t2.setAttribute("y", isK ? 26 : 15);
+    svg.querySelectorAll(".lx-sl").forEach(l => l.classList.toggle("on", l.dataset.i === String(S.lx.step)));
+  });
+  box.querySelectorAll(".lx-node").forEach(n => { const on = n.dataset.lxStage === S.lx.stage; n.classList.toggle("on", on); n.setAttribute("aria-pressed", String(on)); });
+  box.querySelectorAll(".lx-step").forEach(n => { const on = n.dataset.lxStep === String(S.lx.step); n.classList.toggle("on", on); n.setAttribute("aria-pressed", String(on)); });
+  document.getElementById("lx-panel").innerHTML = lxPanel();
 }
 
 /* An eight-point star: the north star of the UX part. */
@@ -2027,23 +2213,12 @@ function method(onlyPart) {
     <p class="bsf-applied"><span class="lbl">${t(C.bsf.applied)}</span>${U.applied.map(p => `<a class="text-link" href="#${p.to}" data-jump="${p.to}">${t(p.t)}${ICON.arrow}</a>`).join("")}</p>
     <p class="sources">${t(U.sources)}</p>`;
   const Lp = C.loop;
-  const loop = `<div class="loop-lead">
-      ${loopVisual()}
-      <div class="lead-text"><p class="loop-intro">${t(Lp.intro)}</p>
-        <ol class="loop-steps">${Lp.steps.map((x, i) => `<li style="--i:${i}"><b>${String(i + 1).padStart(2, "0")}</b><h4>${t(x.t)}</h4><p>${t(x.p)}</p></li>`).join("")}</ol>
-      </div>
-    </div>
-    <div class="race-wrap"><h4 class="race-head">${t(Lp.raceHead)}</h4>
-      <ol class="race">${Lp.race.map((r, i) => `<li style="--i:${i}"><span class="race-k">${r.k}</span><h4>${t(r.t)}</h4><p>${t(r.p)}</p></li>`).join("")}</ol>
-      <p class="race-rule">${t(Lp.rule)}</p>
-    </div>
-    <article class="loop-ex">
-      <header><p class="lbl">${t(Lp.exLbl)}</p><h4>${t(Lp.exT)}</h4><p>${t(Lp.exP)}</p></header>
-      <ol class="loop-ex-rows">${Lp.ex.map(r => `<li><span class="num">${r.n}</span><div><p class="ex-k">${t(r.k)}<span class="status ${{ done: "live", progress: "pilot", next: "dev" }[r.st]}">${t(Lp.st[r.st])}</span></p><p class="ex-p">${t(r.p)}</p></div></li>`).join("")}</ol>
-      <div class="loop-measure"><span class="lbl">${t(Lp.measureLbl)}</span>${Lp.measure.map(m => `<span class="chip">${t(m)}</span>`).join("")}</div>
-      <a class="text-link" href="#${Lp.exLink.to}" data-jump="${Lp.exLink.to}">${t(Lp.exLink.t)}${ICON.arrow}</a>
-    </article>
-    <p class="sources">${t(Lp.influences)}</p>`;
+  const loop = `<div class="lx" id="lx">
+      <figure class="lx-fig">${lxSVG("wide")}${lxSVG("compact")}</figure>
+      <div class="lx-panel" id="lx-panel" aria-live="polite">${lxPanel()}</div>
+      <p class="lx-applied"><span class="lbl">${t(Lp.appliedLbl)}</span><a class="text-link" href="#${Lp.exLink.to}" data-jump="${Lp.exLink.to}">${t(Lp.exT)}${ICON.arrow}</a></p>
+      <p class="sources lx-src">${t(Lp.influences)}</p>
+    </div>`;
   const bodies = { lens, process, "brand-strategy": brand, ux, bottleneck: loop };
   const partPager = id => {
     const i = M.findIndex(x => x.id === id), a = M[i - 1], b = M[i + 1];
@@ -2054,7 +2229,7 @@ function method(onlyPart) {
     </a>`;
     return `<nav class="pager mx-pager" aria-label="${t(C.mxPagerAria)}">${card(a, "prev")}${card(b, "next")}</nav>`;
   };
-  const partHTML = id => { const x = M.find(y => y.id === id); return part(x, bodies[id]) + partPager(id); };
+  const partHTML = id => { const x = M.find(y => y.id === id); return part(x, bodies[id]); };
   if (onlyPart) return partHTML(onlyPart);
   const sel = M.some(x => x.id === S.item) ? S.item : null;
   const model = `<p class="mx-hint">${t(C.mxHint)}</p>
@@ -2405,6 +2580,8 @@ function setGallery(id, i) {
 }
 
 document.addEventListener("click", e => {
+  const lx = e.target.closest("[data-lx-stage],[data-lx-step]");
+  if (lx) { if (lx.dataset.lxStage) lxSet(lx.dataset.lxStage, null); else lxSet(null, +lx.dataset.lxStep); return; }
   const j = e.target.closest("[data-jump]");
   if (j) { e.preventDefault(); setMenu(false); go(j.dataset.jump); return; }
   if (e.target.closest("#menu-toggle")) { setMenu(!S.menu); return; }
@@ -2437,7 +2614,10 @@ document.addEventListener("click", e => {
   }
 });
 
-document.addEventListener("keydown", e => { if (e.key === "Escape" && S.menu) { setMenu(false); document.getElementById("menu-toggle")?.focus(); } });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && S.menu) { setMenu(false); document.getElementById("menu-toggle")?.focus(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g[data-lx-stage], g[data-lx-step]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+});
 
 window.addEventListener("hashchange", route);
 
